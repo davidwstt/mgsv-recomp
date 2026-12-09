@@ -1,0 +1,38 @@
+# === Dados do jogo — NUNCA versionar (copyright + é teu diferencial) ===
+*.iso
+*.xex
+*.xexp
+*.cpk
+*.bnk
+*.sbpb
+disc1/
+disc2/
+game/
+game_root/
+update/
+dlc/
+
+# === Chaves e saves (nunca subir) ===
+*.keys
+prod.keys
+title.keys
+ryu-data/
+
+# === Saídas de build (geradas localmente por quem usa) ===
+out/
+build/
+app/out/
+app/generated/
+*.nro
+*.elf
+*.obj
+*.o
+*.a
+
+# === Logs e dados pessoais ===
+*.log
+stdout.txt
+stderr.txt
+
+# === Interno — não público ===
+fox-engine-names.txt
