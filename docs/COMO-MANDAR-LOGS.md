@@ -1,34 +1,46 @@
 # Como mandar logs — RASCUNHO ⚠️
 
-> **RASCUNHO interno.** Ainda não publicado no README. Os trechos «confirmar» dependem da versão final da ferramenta. Mandar log é a forma nº 1 de ajudar: com ele a gente acha a travada/bug e conserta muito mais rápido.
+> **RASCUNHO interno.** Ainda não publicado no README. O que depende da versão final está marcado com ⏳. Mandar log é a forma nº 1 de ajudar: com ele a gente acha a travada/bug e conserta muito mais rápido.
 
 ## Onde fica o log
 
-- **No Switch:** o log é gravado **ao lado da `renut.nro`**, com o nome **`mgsv.log`**
-  (ex.: `sdmc:/switch/mgsv-nx/mgsv.log`). Já vem ligado por padrão.
-- **No PC:** «confirmar — nome e local do arquivo de log na versão de PC»
+- **No Switch:** o log é gravado num arquivo **`.log` ao lado da `renut.nro`** (ex.: `sdmc:/switch/mgsv-nx/mgsv.log`).
+- **No PC:** ⏳ *(nome/local do log na versão de PC — entra aqui depois).*
 
-> Dica: se deu uma **travada** (a tela congelou), feche o jogo e pegue o `mgsv.log` logo em seguida — ele guarda os últimos segundos antes de travar.
+> Dica: se deu uma **travada** (a tela congelou), feche o jogo e pegue o `.log` logo em seguida — ele guarda os últimos segundos antes de travar.
+
+## O log está ligado?
+
+A versão de **teste** já vem com o log ligado. Se não aparecer nenhum `.log` ao lado da NRO, abra o **`mgsv.toml`** (ao lado da NRO) e garanta estas duas linhas:
+
+```
+log_file_writer = true
+log_level = "info"
+```
+
+Salve e rode de novo — o `.log` vai aparecer.
 
 ## Como mandar
 
-1. Abra o `mgsv.log` num bloco de notas.
-2. **Tire qualquer dado pessoal** antes de colar:
+1. Abra o `.log` num bloco de notas.
+2. **Tire qualquer dado pessoal** antes de mandar:
    - caminhos com o seu nome de usuário (ex.: `C:\Users\SEU_NOME\...`),
    - o **IP do seu console** ou da sua rede,
    - qualquer coisa que te identifique.
-3. Vá no repositório → aba **Issues** → **New Issue** → escolha o modelo **"Relatório de teste / log"**.
-4. Preencha o formulário (o que você estava fazendo, o que bugou, a plataforma, a versão) e **cole o log**.
+3. Vá no repositório → aba **Issues** → **New Issue** → modelo **“Relatório de teste / log”**.
+4. Preencha (o que você fazia, o que bugou, a plataforma, a versão) e **cole o log**.
 
-> Log muito grande? Cole só a parte do fim (os últimos segundos antes do problema) ou anexe o arquivo. «confirmar se anexo é permitido no modelo»
+> **Log muito grande?** Cole só o fim (os últimos segundos antes do problema). Pra anexar o arquivo: o GitHub às vezes recusa `.log`, então **renomeie para `.txt`** ou **compacte em `.zip`** e arraste pra Issue.
 
-## Quer dar um log mais detalhado? (opcional) «confirmar»
+## Quer um log mais detalhado? (opcional)
 
-Dá pra ligar um modo de diagnóstico mais completo editando o arquivo de configuração: «confirmar qual toml / qual chave na versão final»
+Pra casos difíceis, troque no **`mgsv.toml`**:
 
-- «ex.: trocar `log_level` para `debug`» «confirmar»
+```
+log_level = "debug"
+```
 
-Isso gera um log maior e mais útil pra casos difíceis. Não é obrigatório — o log normal já ajuda bastante.
+Isso gera um log maior e mais útil. Não é obrigatório — o log normal (`"info"`) já ajuda bastante. Depois é só voltar pra `"info"`.
 
 ## O que a gente NÃO quer no log
 
