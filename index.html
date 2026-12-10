@@ -65,13 +65,14 @@
   </header>
   <section>
     <h2><span class="n">1. </span>Choose your game</h2>
-    <label class="button" for="discs">Choose both disc images (DVD1 + DVD2)</label>
-    <label class="button" for="iso">Just one disc image (DVD2)</label>
-    <label class="button" for="folder">Choose an extracted folder</label>
+    <p class="note" style="margin-top:0"><strong>Pick just ONE of the options below</strong> — they are three different ways to give the same game, not three steps.</p>
+    <label class="button" for="discs">① Choose both disc images (DVD1 + DVD2) — easiest</label>
+    <label class="button" for="iso">② Just one disc image (DVD2)</label>
+    <label class="button" for="folder">③ A folder you already extracted</label>
     <input id="discs" type="file" accept=".iso,.ISO" multiple>
     <input id="iso" type="file" accept=".iso">
     <input id="folder" type="file" webkitdirectory>
-    <p class="note"><strong>Easiest:</strong> pick <strong>both</strong> MGSV Xbox 360 disc images (.iso) at once — the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. <span data-text="game"></span></p>
+    <p class="note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. Options ② and ③ are only if you prefer: a single DVD2 <code>.iso</code>, or a folder where you already unpacked a disc. You do <strong>not</strong> need the folder option if you use the ISOs. <span data-text="game"></span></p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
   </section>
