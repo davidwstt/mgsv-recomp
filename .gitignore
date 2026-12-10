@@ -36,3 +36,7 @@ stderr.txt
 
 # === Interno — não público ===
 fox-engine-names.txt
+
+# Shaders derivados do jogo (vao por Release, nunca no git)
+deko3d_glsl.bin
+deko3d_shaders.bin

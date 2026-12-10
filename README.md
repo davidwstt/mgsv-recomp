@@ -29,13 +29,19 @@ Este repositório **não contém — e nunca vai conter — o jogo**. Nenhum arq
 
 Para usar, você precisa da **sua própria cópia legal** do MGSV de Xbox 360 (seu disco / seu dump). A ferramenta gera o port **na sua máquina**, a partir dos seus arquivos. Nada de jogo sobe pra cá.
 
-## 🎮 Como usar (resumo — passo a passo detalhado em breve)
+## 🎮 Como usar
 
-1. Tenha os arquivos do **seu** jogo (os ISOs do disco de Xbox 360).
-2. Rode o instalador: ele lê os seus arquivos e **gera o pacote localmente**.
-3. Copie o pacote gerado pro seu **Switch** (ou rode no **PC**).
+> 👉 **Instalador:** https://davidwstt.github.io/mgsv-recomp/
+> *(Tudo roda no seu navegador — nada do seu jogo é enviado pra lugar nenhum.)*
 
-> As instruções completas entram aqui conforme a ferramenta for publicada. Por enquanto o foco é **estabilizar** o port (tirar as travadas, consertar o áudio).
+1. **Extraia os seus 2 discos** de Xbox 360 do MGSV (você precisa ter o jogo).
+2. Abra o **[instalador](https://davidwstt.github.io/mgsv-recomp/)**.
+3. **Passo 1 — Jogo:** selecione o **DVD2** (o `.iso`, ou a pasta com `Default.xex` + `master/`).
+4. **Passo 2 — DLC:** selecione os **4 pacotes de instalação do DVD1** (ficam em `content/0000000000000000/4B4E085E/00000002/`).
+5. **Passo 3 — Criar:** clique em **Criar `mgsv-nx.zip`**. Ele baixa a NRO + shaders e monta o pacote com os seus dados.
+6. **Extraia o `mgsv-nx.zip` na raiz do SD** do Switch (`sdmc:/`) e rode via Homebrew (com a RAM cheia — modo applet não tem memória suficiente).
+
+> Foco do alpha: **estabilizar** (tirar travadas, consertar o áudio) e **performance**.
 
 ## 📺 Acompanhe no canal
 
@@ -72,4 +78,4 @@ Este projeto é construído sobre o trabalho de muita gente, com todo o crédito
 - A **ultimate base** (`renut_nx_ultimate_base`) e o **renut‑nx**.
 - Os ports cujos fixes a base carrega, entre eles: **sa2‑nx**, **NetherSX2_nx**, **battd_nx** e os ports **bejeweled3‑nx / zuma**.
 
-*Metal Gear Solid V: The Phantom Pain* e marcas relacionadas pertencem à **Konami**. Este é um projeto de preservação/port feito por fãs; ele **não distribui o jogo** — cada pessoa usa a própria cópia.
+*Metal Gear Solid V: The Phantom Pain* e marcas relacionadas pertencem à **Konami**. Este é um projeto de preservação/port **feito por fãs, sem fins lucrativos**, **não afiliado nem endossado pela Konami**; ele **não distribui dados do jogo** — cada pessoa usa a própria cópia legal. **Se qualquer detentor de direitos solicitar, o projeto é removido imediatamente.** Veja o [AVISO completo](docs/AVISO.md).

@@ -1,0 +1,70 @@
+# Metal Gear Solid V: The Phantom Pain on the Switch (mgsv-nx): ReXGlue, Renut's renderer on deko3d
+# (masterspike52, reuse permitted), the ultimate base and the ports whose fixes it carries (renut-nx, sa2-nx,
+# NetherSX2_nx, battd_nx, bejeweled3-nx and the zuma ports among them). GPL-3.0.
+# renut.toml: the shipped settings, logging on for a test run. Copy it over mgsv.toml next to the NRO.
+
+# Metal Gear Solid V: The Phantom Pain for the Switch: your options. Every other setting is built into the NRO
+# (app/mgsv_switch_defaults.toml). Delete this file and the game writes it again at the next start.
+
+# Samples per pixel of edge smoothing (MSAA): 1 (off, the default), 2 or 4. More gives smoother edges and more GPU work.
+msaa_level = 1
+
+# Frame rate cap: "30" (the default; the Switch target) or "Off".
+frame_cap = "30"
+
+# Language: 1 = English, 2 = Japanese.
+user_language = 1
+
+# Face buttons by position, as on an Xbox pad (bottom = A). false = by letter.
+input_xbox_layout = false
+
+# Single Joy-Cons are held sideways, one per player.
+input_joycon_sideways = false
+# With it, a single Joy-Con's stick is turned for the sideways grip.
+input_joycon_sideways_stick = false
+
+# Button mapping: the Switch buttons that press each Xbox button. Empty = default.
+# Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
+
+# Speaker guard (mgsv-nx, 2026-12-09): the game's recompiled Wwise/Vorbis decode has a codegen-correctness bug that
+# writes garbage float samples (peaks ~1e32, confirmed the same on PC x86 and the Switch ARM) into the opening-cutscene
+# music; without this guard the stereo fold clamps them to a full-scale square wave that can damage the speaker. With it
+# on, any non-finite or wildly out-of-range sample (|v| > 8.0) is silenced before the fold, so the broken music goes
+# quiet instead of blowing up. Real audio never approaches 8.0, so every other scene is untouched. Leave it on until the
+# generated Vorbis code is fixed. 0 = off (DANGER: restores the blown audio).
+audio_speaker_guard = 1
+
+# Port 404: exact event wakes for SignalObjectAndWait / PulseEvent. Console run 7 (2026-12-09) froze in a load with
+# the job threads parked in NtSignalAndWaitForSingleObjectEx (sub_83C22EB0) and the main thread yield-spinning
+# (sub_83C20E00): a lost wake, the case this key fixes.
+thread_event_pulse_exact = true
+
+# A test run: the log next to the NRO (mgsv.log) and Renut's 10 s report lines.
+log_level = "info"
+log_file_writer = true
+
+[input_p1]
+a = ""
+b = ""
+x = ""
+y = ""
+lb = ""
+rb = ""
+lt = ""
+rt = ""
+start = ""
+back = ""
+ls = ""
+rs = ""
+up = ""
+down = ""
+left = ""
+right = ""
+
+# The game's camera motion blur: true (as on the Xbox 360) or false (off, the default here: sharper when turning, and
+# five fewer full-screen GPU passes).
+mgsv_motion_blur = false
+
+# Percent of the ground vegetation (grass and shrubs) drawn, spread evenly: 100 = all, as on the Xbox 360; 30 = the
+# default here (less GPU work); 0 = none.
+mgsv_grass_keep_percent = 30
