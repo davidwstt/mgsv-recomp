@@ -348,7 +348,7 @@ $('discs')?.addEventListener('change', async (event) => {
   if (files.length) await chooseDiscs(files);
 });
 
-folderInput.addEventListener('change', async (event) => {
+folderInput?.addEventListener('change', async (event) => {
   const files = [...event.target.files];
   event.target.value = '';
   if (!files.length) return;
