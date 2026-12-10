@@ -25,13 +25,24 @@ async function sha256(bytes) {
 }
 
 // A release file, checked against the SHA-256 the manifest gives for it.
-// A full URL (e.g. a GitHub Release asset, for files over GitHub's 100 MiB repo limit) is fetched as given;
-// a bare name comes from ./release/ next to the page. The SHA-256 check guards both.
+// `name` is a bare filename (from ./release/ next to the page), a full URL, or an array of either: the parts of a file
+// split to stay under GitHub's 100 MiB per-file limit, fetched in order and joined. The SHA-256 check guards the whole.
+function releaseUrl(name) {
+  return /^https?:\/\//i.test(name) ? name : `./release/${name}`;
+}
 async function fetchRelease(name, hash) {
-  const url = /^https?:\/\//i.test(name) ? name : `./release/${name}`;
-  const bytes = await fetchBytes(url);
+  let bytes;
+  if (Array.isArray(name)) {
+    const parts = [];
+    for (const p of name) parts.push(await fetchBytes(releaseUrl(p)));
+    bytes = new Uint8Array(parts.reduce((n, a) => n + a.length, 0));
+    let off = 0;
+    for (const a of parts) { bytes.set(a, off); off += a.length; }
+  } else {
+    bytes = await fetchBytes(releaseUrl(name));
+  }
   const got = await sha256(bytes);
-  if (hash && got !== hash) throw new Error(`release/${name} is not the one the manifest names (${got})`);
+  if (hash && got !== hash) throw new Error(`a release file is not the one the manifest names (${got})`);
   return bytes;
 }
 

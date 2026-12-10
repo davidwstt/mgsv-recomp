@@ -4,17 +4,20 @@
   {
    "edition": "Xbox 360 disc (DVD2)",
    "xex_sha256": "8cc81ac91d64e4497f3608d61e752ad606ff9c7bb629f012752e98204b0b41ee",
-   "nro": "https://github.com/davidwstt/mgsv-recomp/releases/download/v0.1/mgsv-nx.nro",
+   "nro": [
+    "mgsv-nx.nro.part00",
+    "mgsv-nx.nro.part01"
+   ],
    "nro_sha256": "62723e75b5f33ab996d04027b651c7f19c963dba1d275eda34f5613fd8f0786a",
    "files": [
     {
      "path": "deko3d_glsl.bin",
-     "source": "https://github.com/davidwstt/mgsv-recomp/releases/download/v0.1/deko3d_glsl.bin",
+     "source": "deko3d_glsl.bin",
      "sha256": "2c5f19060ce883a450ea2e206c3c0c084db5854856bcc3d2222e6c0fce8bebdc"
     },
     {
      "path": "deko3d_shaders.bin",
-     "source": "https://github.com/davidwstt/mgsv-recomp/releases/download/v0.1/deko3d_shaders.bin",
+     "source": "deko3d_shaders.bin",
      "sha256": "99702bfc77186deb04f60e2e77d8230d7600ec3108fa41f752f7cb3850b9dcbf"
     },
     {
