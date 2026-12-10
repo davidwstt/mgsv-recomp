@@ -1,4 +1,19 @@
+```text
+███╗   ███╗  ██████╗  ███████╗ ██╗   ██╗
+████╗ ████║ ██╔════╝  ██╔════╝ ██║   ██║
+██╔████╔██║ ██║  ███╗ ███████╗ ██║   ██║
+██║╚██╔╝██║ ██║   ██║ ╚════██║ ╚██╗ ██╔╝
+██║ ╚═╝ ██║ ╚██████╔╝ ███████║  ╚████╔╝
+╚═╝     ╚═╝  ╚═════╝  ╚══════╝   ╚═══╝
+        T H E   P H A N T O M   P A I N
+              → Nintendo Switch / PC
+```
+
 # MGSV Recomp — alpha
+
+[![YouTube @Davidwstt](https://img.shields.io/badge/YouTube-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
+[![License: GPL v3](https://img.shields.io/badge/Licen%C3%A7a-GPLv3-blue?style=for-the-badge)](LICENSE)
+![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=for-the-badge)
 
 Ferramenta para recompilar e rodar **Metal Gear Solid V: The Phantom Pain** (versão Xbox 360) no **PC** e no **Nintendo Switch**, a partir do **seu próprio** jogo.
 
@@ -22,11 +37,15 @@ Para usar, você precisa da **sua própria cópia legal** do MGSV de Xbox 360 (s
 
 > As instruções completas entram aqui conforme a ferramenta for publicada. Por enquanto o foco é **estabilizar** o port (tirar as travadas, consertar o áudio).
 
-## ⭐ Acompanhe
+## 📺 Acompanhe no canal
 
-Isso muda rápido. Pra receber as novidades:
+As **atualizações saem primeiro no YouTube**. Se inscreve e ativa o 🔔 pra não perder nenhuma versão nova:
 
-- Dê uma **⭐ Star** no repositório.
+[![Inscreva-se no canal @Davidwstt](https://img.shields.io/badge/▶%20Inscreva--se-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
+
+E aqui no repositório:
+
+- Dê uma **⭐ Star**.
 - Clique em **Watch → All Activity** pra ser avisado das versões novas.
 
 ## 🙏 Ajude mandando logs
@@ -42,6 +61,8 @@ Como mandar:
 > Os logs são texto de diagnóstico. **Dê uma olhada antes de colar e tire qualquer dado pessoal** (caminhos com seu nome de usuário, IP do console, etc.).
 
 ## 📜 Licença e créditos
+
+Projeto por **[Davidwstt](https://www.youtube.com/@Davidwstt)** no YouTube. Feito com muita IA e fé. 🤖🙏
 
 Licenciado sob **GPL‑3.0** — veja o arquivo [LICENSE](LICENSE).
 
