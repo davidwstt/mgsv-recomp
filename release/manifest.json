@@ -27,5 +27,11 @@
     }
    ]
   }
+ ],
+ "hints": [
+  {
+   "sha256": "fade8a33f754a55f48e7c5705a2d10aeeb98b01a1e2f8a04dba3914d8fff2c49",
+   "message": "That's DVD1 (the install disc). Pick DVD2 - the play disc, the one with the master/ folder and the real game."
+  }
  ]
 }

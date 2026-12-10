@@ -144,9 +144,16 @@ async function choose(list, what) {
   const build = (await manifest).builds.find((b) => b.xex_sha256 === hash);
   if (!build) {
     note(`default.xex NOT supported: ${hash}`);
+    const hint = (await manifest).hints?.find((h) => h.sha256 === hash);
+    if (hint) {
+      log(`Default.xex: ${hint.message} SHA-256: ${hash}`, true);
+      show('bad', `${hint.message} (SHA-256: ${hash})`);
+      return;
+    }
     log(`Default.xex is a different version. SHA-256: ${hash}`, true);
     show('bad', `Your Default.xex is a different version/region than this release supports. ` +
-      `It only works with the right version (see "Problems?" at the bottom of the page). Your game's SHA-256: ${hash}`);
+      `Make sure you picked DVD2 (the play disc, with the master/ folder), not DVD1 (the install disc). ` +
+      `See "Problems?" at the bottom of the page. Your game's SHA-256: ${hash}`);
     return;
   }
   // 2026-11-18: every file of the copy the release was made from (the build's "game_files"), with its size: a copy with
@@ -167,6 +174,48 @@ async function choose(list, what) {
   updateCreate();
 }
 
+// Combined flow (the user's ask, 2026-12-10): pick BOTH disc images; the installer finds the play disc (DVD2, whose
+// Default.xex matches a build) for the game and takes the install packages from the other disc(s) (DVD1) as the DLC,
+// so the player need not know which disc is which or where the packages live.
+async function chooseDiscs(files) {
+  entries = null; dlc = []; updateCreate();
+  const g = await game;
+  show('', `Reading ${files.length} disc image${files.length === 1 ? '' : 's'}...`);
+  const discs = [];
+  for (const file of files) {
+    const read = async (o, l) => new Uint8Array(await file.slice(o, o + l).arrayBuffer());
+    let listing = null;
+    try { listing = await listXiso(read, file.size); } catch (error) { /* not a disc image */ }
+    if (!listing) { show('bad', `${file.name} is not an Xbox 360 disc image.`); return; }
+    const xex = listing.find((e) => e.path.toLowerCase() === 'default.xex');
+    const xexHash = xex ? await sha256(file.slice(xex.offset, xex.offset + xex.size)) : '';
+    discs.push({ file, listing, xexHash });
+  }
+  const m = await manifest;
+  const gameDisc = discs.find((d) => d.xexHash && m.builds.find((b) => b.xex_sha256 === d.xexHash));
+  if (!gameDisc) {
+    const hint = m.hints?.find((h) => discs.some((d) => d.xexHash === h.sha256));
+    note(`discs, no supported DVD2. hashes: ${discs.map((d) => d.xexHash || '?').join(', ')}`);
+    show('bad', hint ? hint.message :
+      `None of these disc images is the supported game (DVD2). Default.xex: ${discs.map((d) => d.xexHash || '?').join(', ')}`);
+    return;
+  }
+  // the play disc = the game
+  await choose(gameDisc.listing.map((f) => ({ path: f.path, size: f.size, file: gameDisc.file, offset: f.offset })),
+               gameDisc.file.name);
+  if (!entries) return;  // choose() rejected it (e.g. missing master/)
+  // the other disc(s) = the DLC install packages (chooseDlc keeps only the real Xbox 360 packages, by magic)
+  if (g.dlc) {
+    const pkgs = [];
+    for (const d of discs) {
+      if (d === gameDisc) continue;
+      for (const f of d.listing)
+        if (f.size >= 0x1000) pkgs.push({ path: f.path.split(/[\\/]/).pop(), size: f.size, file: d.file, offset: f.offset });
+    }
+    await chooseDlc(pkgs);
+  }
+}
+
 // The DLC: Xbox 360 packages ("LIVE", "PIRS" or "CON "), copied whole to switch/<package>/dlc/; the game installs them.
 async function chooseDlc(list) {
   dlc = [];
@@ -179,7 +228,8 @@ async function chooseDlc(list) {
   const kept = [];
   let skipped = 0;
   for (const e of list) {
-    const magic = String.fromCharCode(...new Uint8Array(await e.file.slice(0, 4).arrayBuffer()));
+    const at = e.offset || 0;  // a package inside a disc image starts at its offset (the combined DVD1+DVD2 flow)
+    const magic = String.fromCharCode(...new Uint8Array(await e.file.slice(at, at + 4).arrayBuffer()));
     if (e.size >= 0x1000 && (magic === 'LIVE' || magic === 'PIRS' || magic === 'CON ')) kept.push(e);
     else skipped++;
   }
@@ -290,6 +340,12 @@ dlcFolderInput?.addEventListener('change', async (event) => {
   event.target.value = '';
   // the paths inside the chosen folder (its own name dropped): the game walks into subfolders of dlc/
   await chooseDlc(files.map((file) => ({ path: file.webkitRelativePath.split('/').slice(1).join('/'), size: file.size, file })));
+});
+
+$('discs')?.addEventListener('change', async (event) => {
+  const files = [...event.target.files];
+  event.target.value = '';
+  if (files.length) await chooseDiscs(files);
 });
 
 folderInput.addEventListener('change', async (event) => {

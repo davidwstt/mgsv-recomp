@@ -65,11 +65,13 @@
   </header>
   <section>
     <h2><span class="n">1. </span>Choose your game</h2>
-    <label class="button" for="iso">Choose the disc image (.iso)</label>
+    <label class="button" for="discs">Choose both disc images (DVD1 + DVD2)</label>
+    <label class="button" for="iso">Just one disc image (DVD2)</label>
     <label class="button" for="folder">Choose an extracted folder</label>
+    <input id="discs" type="file" accept=".iso,.ISO" multiple>
     <input id="iso" type="file" accept=".iso">
     <input id="folder" type="file" webkitdirectory>
-    <p class="note" data-text="game"></p>
+    <p class="note"><strong>Easiest:</strong> pick <strong>both</strong> MGSV Xbox 360 disc images (.iso) at once — the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. <span data-text="game"></span></p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
   </section>
@@ -90,7 +92,7 @@
     <label class="button" for="dlc-folder">Choose a folder of packages</label>
     <input id="dlc" type="file" multiple>
     <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note" data-text="dlc"></p>
+    <p class="note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
