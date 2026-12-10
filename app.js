@@ -79,6 +79,31 @@ function log(text, error = false) {
   logBox.scrollTop = logBox.scrollHeight;
 }
 
+// Diagnostico + log copiavel, pra pessoa poder reportar o que deu errado (pedido do usuario, 2026-12-10).
+const diag = [`page: ${location.href}`, `browser: ${navigator.userAgent}`];
+manifest.then((m) => diag.push(`installer version: ${m.version}`)).catch(() => {});
+function note(line) { diag.push(line); }
+
+function copyLog() {
+  const parts = ['=== MGSV Recomp — log ===', ...diag, ''];
+  if (detected && !detected.hidden && detected.textContent) parts.push(`jogo: ${detected.textContent}`);
+  if (dlcDetected && !dlcDetected.hidden && dlcDetected.textContent) parts.push(`DLC: ${dlcDetected.textContent}`);
+  const lines = [...logBox.querySelectorAll('div')].map((d) => d.textContent);
+  if (lines.length) parts.push('', ...lines);
+  const text = parts.join('\n');
+  navigator.clipboard?.writeText(text).then(
+    () => log('Log copiado! Cole numa Issue no GitHub.'),
+    () => { log('Copie o texto abaixo e mande numa Issue:'); log(text); });
+}
+
+// Pega qualquer erro que viraria um "undefined error" silencioso e mostra (com detalhe) no log.
+window.addEventListener('error', (e) => log(`Erro: ${e.message || e.error?.message || 'desconhecido'}` +
+  (e.filename ? ` (${e.filename}:${e.lineno})` : ''), true));
+window.addEventListener('unhandledrejection', (e) => {
+  const r = e.reason;
+  log(`Erro: ${(r && (r.message || r)) || 'desconhecido'}${r && r.stack ? '\n' + r.stack : ''}`, true);
+});
+
 function formatSize(bytes) {
   return bytes >= 1 << 30 ? `${(bytes / (1 << 30)).toFixed(2)} GB` : `${(bytes / (1 << 20)).toFixed(0)} MB`;
 }
@@ -118,7 +143,10 @@ async function choose(list, what) {
   const hash = await sha256(blob);
   const build = (await manifest).builds.find((b) => b.xex_sha256 === hash);
   if (!build) {
-    show('bad', `This default.xex is not one this release supports. Its SHA-256: ${hash}`);
+    note(`default.xex NAO suportado: ${hash}`);
+    log(`Default.xex de versao diferente. SHA-256: ${hash}`, true);
+    show('bad', `Seu Default.xex e de uma versao/regiao diferente da suportada por este release. ` +
+      `So funciona com a versao certa (veja "Deu erro?" no fim da pagina). SHA-256 do seu jogo: ${hash}`);
     return;
   }
   // 2026-11-18: every file of the copy the release was made from (the build's "game_files"), with its size: a copy with
@@ -133,6 +161,7 @@ async function choose(list, what) {
     show('bad', `Files are missing (${missing.map((p) => p.replace(/\\/g, '')).join(', ')}): choose the whole extracted game.`);
     return;
   }
+  note(`default.xex OK: ${hash} (${build.edition})`);
   show('good', `${g.title} (${build.edition}), supported.`);
   entries = list;
   updateCreate();
@@ -287,7 +316,8 @@ isoInput.addEventListener('change', async (event) => {
     }
     await choose(files.map((f) => ({ path: f.path, size: f.size, file, offset: f.offset })), file.name);
   } catch (error) {
-    show('bad', error.message);
+    log(`Erro ao ler a imagem de disco: ${error?.message || error}${error?.stack ? '\n' + error.stack : ''}`, true);
+    show('bad', `Erro ao ler a imagem: ${error?.message || error}`);
   }
 });
 
@@ -312,7 +342,7 @@ create.addEventListener('click', async () => {
   try {
     controller = await helper;
   } catch (error) {
-    log(`Error: ${error.message}`, true);
+    log(`Erro: ${error?.message || error}`, true);
     return;
   }
   const zipName = `${(await game).package}.zip`;
@@ -353,12 +383,13 @@ create.addEventListener('click', async () => {
       log(`Finished in ${data.seconds} s: ${zipName} is ${formatSize(data.size)}.`);
       finish();
     } else if (data.type === 'error') {
-      log(`Error: ${data.message}`, true);
+      log(`Erro: ${data.message || JSON.stringify(data)}`, true);
+      if (data.stack) log(data.stack, true);
       finish();
     }
   };
   worker.onerror = (event) => {
-    log(`Error: ${event.message}`, true);
+    log(`Erro: ${event.message || 'falha no worker'}` + (event.filename ? ` (${event.filename}:${event.lineno})` : ''), true);
     finish();
   };
   // 2026-11-23: the re-encodes the page offers (game.json "movies", "audio"; vivapinata-nx-installer's, the user there:
@@ -369,3 +400,5 @@ create.addEventListener('click', async () => {
   worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, port: channel.port1 },
                      [channel.port1]);
 });
+
+$('copy-log')?.addEventListener('click', copyLog);

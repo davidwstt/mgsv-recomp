@@ -54,15 +54,25 @@ E aqui no repositório:
 - Dê uma **⭐ Star**.
 - Clique em **Watch → All Activity** pra ser avisado das versões novas.
 
+## 🩺 Deu erro ao criar o pacote?
+
+**Qual versão do jogo funciona:** só a cópia **Region Free (RF)** — o `Default.xex` precisa ter o SHA-256 `8cc81ac9…0b41ee` (**36.884.480 bytes**). Se o seu for diferente, é **outra versão/dump** e ainda não funciona aqui. O instalador mostra o SHA-256 do **seu** jogo — **copie e mande pra gente** que dá pra avaliar adicionar suporte a mais versões.
+
+Erros mais comuns:
+
+- **"versão diferente / not supported":** seu dump é de outra versão/região (veja acima).
+- **"falta arquivo" / cópia incompleta:** escolha a pasta **completa** do DVD2 extraído (com `Default.xex` **e** a pasta `master/`), não só o `Default.xex`.
+- **Qualquer outro erro (inclusive "undefined"):** na página, clique em **📋 Copiar log pra reportar** e cole numa Issue — agora o instalador mostra o erro detalhado.
+
 ## 🙏 Ajude mandando logs
 
 A melhor forma de ajudar é mandar **logs** do que acontece na sua máquina/Switch — travou? bugou a imagem? o som? Com os logs a gente acha e conserta os problemas **muito mais rápido**.
 
 Como mandar:
 
-1. (Como gerar o log: qual arquivo e onde fica — entra aqui.)
-2. Abra uma **Issue** usando o modelo **"Relatório de teste / log"**.
-3. Cole o conteúdo do log e conte o que você estava fazendo.
+1. **Erro no instalador (no navegador):** clique em **📋 Copiar log pra reportar** na página.
+2. **Bug no jogo (no Switch):** pegue o log que o jogo grava no SD, na pasta `switch/mgsv-nx/`.
+3. Abra uma **Issue** com o modelo **"Relatório de teste / log"**, cole o log e conte o que você estava fazendo.
 
 > Os logs são texto de diagnóstico. **Dê uma olhada antes de colar e tire qualquer dado pessoal** (caminhos com seu nome de usuário, IP do console, etc.).
 
