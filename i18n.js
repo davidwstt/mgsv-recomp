@@ -3,6 +3,8 @@
 // browser's language. The installer's messages while it works stay in English.
 const PT = {
   h1: 'instalador web',
+  chip_menu: 'Menu Gráficos',
+  chip_local: '100% no seu navegador',
   lead: 'Monta o pacote do <strong>Nintendo Switch</strong> de <strong data-game="title"></strong> a partir da sua própria ' +
     'cópia. Tudo roda <strong>neste navegador</strong>: nada é enviado.',
   by: 'Por <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;' +
@@ -69,12 +71,35 @@ async function setLang(lang) {
   // the game's names inside the swapped texts, as app.js fills them
   const g = await game;
   for (const el of document.querySelectorAll('[data-game]')) if (g[el.dataset.game]) el.textContent = g[el.dataset.game];
+  // the texts app.js writes, only while they are still the first ones (a choice made stays as app.js wrote it)
+  const pairs = [['Nothing chosen yet.', 'Nada escolhido ainda.'], ['None.', 'Nenhum.']];
+  for (const id of ['chosen', 'dlc-chosen', 'update-chosen']) {
+    const el = document.getElementById(id);
+    for (const [en, pt] of pairs) {
+      if (el && (el.textContent === en || el.textContent === pt)) el.textContent = lang === 'pt' ? pt : en;
+    }
+  }
+  const create = document.getElementById('create');
+  if (create && g.package) {
+    const now = create.textContent;
+    if (now === `Create ${g.package}.zip` || now === `Criar ${g.package}.zip` || now === 'Create the zip') {
+      create.textContent = lang === 'pt' ? `Criar ${g.package}.zip` : `Create ${g.package}.zip`;
+    }
+  }
   document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
   for (const b of document.querySelectorAll('.lang button')) b.classList.toggle('on', b.dataset.lang === lang);
   try { localStorage.setItem('mgsv-lang', lang); } catch {}
 }
 
 for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setLang(b.dataset.lang));
+// app.js labels the Create button once game.json is in: in Portuguese, follow it
+const createButton = document.getElementById('create');
+if (createButton) {
+  new MutationObserver(() => {
+    const m = /^Create (.+\.zip)$/.exec(createButton.textContent);
+    if (m && document.documentElement.lang === 'pt-BR') createButton.textContent = `Criar ${m[1]}`;
+  }).observe(createButton, { childList: true, characterData: true, subtree: true });
+}
 let saved = null;
 try { saved = localStorage.getItem('mgsv-lang'); } catch {}
 setLang(saved || ((navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'));

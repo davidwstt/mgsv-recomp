@@ -34,7 +34,7 @@ game.then((g) => {
   for (const el of document.querySelectorAll('[data-update]')) el.textContent = g.update?.[el.dataset.update] || '';
   // the steps' numbers, over the ones this game shows
   let n = 0;
-  for (const el of document.querySelectorAll('section:not([hidden]) h2 .n')) el.textContent = `${++n}. `;
+  for (const el of document.querySelectorAll('section:not([hidden]) h2 .n')) el.textContent = `${++n}`;
   $('compile-row').hidden = !g.shaders;
   $('movies-row').hidden = !g.movies;
   $('audio-row').hidden = !g.audio;
