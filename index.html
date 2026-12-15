@@ -22,6 +22,10 @@
     header { text-align: center; }
     h1 { font-size: 2.2rem; font-weight: 900; margin: 0 0 12px; overflow-wrap: anywhere; }
     h1 span { color: var(--accent); }
+    h1 span[data-i18n] { color: inherit; }
+    .lang { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; }
+    .lang button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-weight: 700; cursor: pointer; }
+    .lang button.on { background: var(--accent); color: #111; border-color: var(--accent); }
     .icon { display: block; width: 160px; height: 160px; margin: 0 auto 14px; border-radius: 22px; object-fit: cover;
       border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .55); }
     .lead { color: var(--muted); margin: 0 auto; max-width: 680px; }
@@ -56,37 +60,36 @@
 <body>
 <main>
   <header>
-    <h1><span data-game="package"></span> web installer</h1>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="pt">Português (BR)</button></div>
+    <h1><span data-game="package"></span> <span data-i18n="h1">web installer</span></h1>
     <img class="icon" src="./icon.png" alt="" width="160" height="160" onerror="this.hidden = true">
-    <p class="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title"></strong> from your own
+    <p class="lead" data-i18n="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title"></strong> from your own
       copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
     <span class="version" id="version"></span>
-    <p style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
+    <p data-i18n="by" style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
   </header>
   <!-- mgsv-nx (2026-12-15): the update alone, for players who already made a package (update_only.js) -->
   <section id="already" style="border:2px solid var(--accent)">
-    <h2>Already installed an older version? Just update</h2>
-    <p class="note" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
+    <h2 data-i18n="already_h">Already installed an older version? Just update</h2>
+    <p class="note" data-i18n="already_p" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
       need your discs again. Download only the new files (program, shaders and settings, about 240 MB):</p>
-    <button class="button" id="update-only" type="button">Download the update (mgsv-nx-update.zip)</button>
+    <button class="button" id="update-only" type="button" data-i18n="already_btn">Download the update (mgsv-nx-update.zip)</button>
     <div class="chosen" id="update-only-status"></div>
-    <ol class="note">
+    <ol class="note" data-i18n="already_ol">
       <li>Extract the zip to the <strong>root of the SD card</strong> and say yes to <strong>replace</strong> the files.</li>
       <li><strong>Keep</strong> your <code>switch/mgsv-nx/game_root</code> folder: the game files do not change.</li>
       <li>Your graphics settings go back to the defaults (Balanced): change them again in the in-game Graphics menu.</li>
     </ol>
-    <p class="note">Já instalou uma versão antiga? Baixe só a atualização (acima), extraia na raiz do SD substituindo os
-      arquivos e <strong>mantenha</strong> a pasta <code>game_root</code>. Não precisa dos discos de novo.</p>
-    <p class="note">First time? Skip this box and follow the steps below.</p>
+    <p class="note" data-i18n="already_first">First time? Skip this box and follow the steps below.</p>
   </section>
   <section>
-    <h2><span class="n">1. </span>Choose your game</h2>
-    <p class="note" style="margin-top:0"><strong>Pick just ONE of the two options below</strong> — two ways to give the same game, not two steps.</p>
-    <label class="button" for="discs">① Choose both disc images (DVD1 + DVD2) — easiest</label>
-    <label class="button" for="iso">② Just one disc image (DVD2)</label>
+    <h2><span class="n">1. </span><span data-i18n="s1_h">Choose your game</span></h2>
+    <p class="note" data-i18n="s1_pick" style="margin-top:0"><strong>Pick just ONE of the two options below</strong> — two ways to give the same game, not two steps.</p>
+    <label class="button" for="discs" data-i18n="s1_both">① Choose both disc images (DVD1 + DVD2) — easiest</label>
+    <label class="button" for="iso" data-i18n="s1_one">② Just one disc image (DVD2)</label>
     <input id="discs" type="file" accept=".iso,.ISO" multiple>
     <input id="iso" type="file" accept=".iso">
-    <p class="note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. Option ② is for just the DVD2 <code>.iso</code>. <span data-text="game"></span></p>
+    <p class="note" data-i18n="s1_note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. Option ② is for just the DVD2 <code>.iso</code>. <span data-text="game"></span></p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
   </section>
@@ -102,17 +105,17 @@
     <div class="detected" id="update-detected" hidden></div>
   </section>
   <section id="dlc-step">
-    <h2><span class="n">2. </span>Add the DLC (optional)</h2>
-    <label class="button" for="dlc">Choose packages</label>
-    <label class="button" for="dlc-folder">Choose a folder of packages</label>
+    <h2><span class="n">2. </span><span data-i18n="s2_h">Add the DLC (optional)</span></h2>
+    <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
+    <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
     <input id="dlc" type="file" multiple>
     <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
+    <p class="note" data-i18n="s2_note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
   <section>
-    <h2><span class="n">3. </span>Create the package</h2>
+    <h2><span class="n">3. </span><span data-i18n="s3_h">Create the package</span></h2>
     <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
       <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
         Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
@@ -138,14 +141,14 @@
     <label class="option" id="leave-out-row" hidden><input id="leave-out" type="checkbox" checked>
       <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
-    <p class="note">The Switch runtime and the game's shaders are downloaded and bundled with your game's own files into
+    <p class="note" data-i18n="s3_note">The Switch runtime and the game's shaders are downloaded and bundled with your game's own files into
       the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.</p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
   </section>
   <section>
-    <h2><span class="n">4. </span>Copy it to the Switch</h2>
-    <ol>
+    <h2><span class="n">4. </span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
+    <ol data-i18n="s4_ol">
       <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
         first: an unpacked archive left there is used instead of the packed one.</li>
       <li>Extract the zip to the root of the SD card: it makes <code>switch/<span data-game="package"></span>/</code>.</li>
@@ -156,18 +159,18 @@
     </ol>
   </section>
   <section id="help">
-    <h2>❓ Problems? / Common issues</h2>
-    <p><strong>Supported version:</strong> a <strong>Region Free (RF)</strong> copy — the <code>Default.xex</code> must have the SHA-256 <code>8cc81ac9…0b41ee</code> (36,884,480 bytes). If yours is different, it's another version/dump and does not work here yet.</p>
-    <ul>
+    <h2 data-i18n="help_h">❓ Problems? / Common issues</h2>
+    <p data-i18n="help_p"><strong>Supported version:</strong> a <strong>Region Free (RF)</strong> copy — the <code>Default.xex</code> must have the SHA-256 <code>8cc81ac9…0b41ee</code> (36,884,480 bytes). If yours is different, it's another version/dump and does not work here yet.</p>
+    <ul data-i18n="help_ul">
       <li><strong>"different version / not supported":</strong> your dump is a different version/region. Copy the SHA-256 shown and send it to us.</li>
       <li><strong>Missing file / incomplete copy:</strong> choose the <strong>complete</strong> extracted DVD2 folder (with <code>Default.xex</code> <em>and</em> the <code>master/</code> folder), not just the Default.xex.</li>
       <li><strong>Any other error:</strong> click <strong>Copy log</strong> and paste it into a GitHub issue.</li>
     </ul>
-    <button id="copy-log" type="button" class="button">📋 Copy log to report</button>
-    <a class="button" href="https://github.com/davidwstt/mgsv-recomp/issues/new?template=log-report.md" target="_blank" rel="noopener">Open an issue on GitHub</a>
+    <button id="copy-log" type="button" class="button" data-i18n="help_copy">📋 Copy log to report</button>
+    <a class="button" href="https://github.com/davidwstt/mgsv-recomp/issues/new?template=log-report.md" target="_blank" rel="noopener" data-i18n="help_issue">Open an issue on GitHub</a>
   </section>
   <footer>
-    <p>By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
+    <p data-i18n="foot1">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;text-decoration:none"><strong>Davidwstt</strong></a> on YouTube · fan project, non-profit, not affiliated with Konami.</p>
     <p>Made with renut_nx_ultimate_installer (GPL-3.0), from kameo-nx-installer, rr6-nx-installer and
       katamari-nx-installer. See NOTICES.md.</p>
     <p data-text="footer"></p>
@@ -175,5 +178,6 @@
 </main>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./update_only.js"></script>
+<script type="module" src="./i18n.js"></script>
 </body>
 </html>
