@@ -63,6 +63,22 @@
     <span class="version" id="version"></span>
     <p style="margin:12px 0 0;font-size:.95rem;color:#c7b37a">By <a href="https://www.youtube.com/@Davidwstt" target="_blank" rel="noopener" style="color:#ff4d4d;font-weight:700;text-decoration:none">▶ Davidwstt</a> on YouTube — subscribe &amp; hit 🔔</p>
   </header>
+  <!-- mgsv-nx (2026-12-15): the update alone, for players who already made a package (update_only.js) -->
+  <section id="already" style="border:2px solid var(--accent)">
+    <h2>Already installed an older version? Just update</h2>
+    <p class="note" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
+      need your discs again. Download only the new files (program, shaders and settings, about 240 MB):</p>
+    <button class="button" id="update-only" type="button">Download the update (mgsv-nx-update.zip)</button>
+    <div class="chosen" id="update-only-status"></div>
+    <ol class="note">
+      <li>Extract the zip to the <strong>root of the SD card</strong> and say yes to <strong>replace</strong> the files.</li>
+      <li><strong>Keep</strong> your <code>switch/mgsv-nx/game_root</code> folder: the game files do not change.</li>
+      <li>Your graphics settings go back to the defaults (Balanced): change them again in the in-game Graphics menu.</li>
+    </ol>
+    <p class="note">Já instalou uma versão antiga? Baixe só a atualização (acima), extraia na raiz do SD substituindo os
+      arquivos e <strong>mantenha</strong> a pasta <code>game_root</code>. Não precisa dos discos de novo.</p>
+    <p class="note">First time? Skip this box and follow the steps below.</p>
+  </section>
   <section>
     <h2><span class="n">1. </span>Choose your game</h2>
     <p class="note" style="margin-top:0"><strong>Pick just ONE of the two options below</strong> — two ways to give the same game, not two steps.</p>
@@ -158,5 +174,6 @@
   </footer>
 </main>
 <script type="module" src="./app.js"></script>
+<script type="module" src="./update_only.js"></script>
 </body>
 </html>

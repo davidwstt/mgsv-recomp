@@ -32,7 +32,7 @@ Tool to recompile and run **Metal Gear Solid V: The Phantom Pain** (Xbox 360 ver
 - **Graphics menu:** presets (Performance / Balanced / Quality) and options for grass, bushes, distant trees, shadows, small objects and motion blur.
 - **Automatic clocks:** the CPU and GPU speed up only when the game needs it.
 - **Known issues:** fps still drops a little in bases with a lot on screen; some rocks seen far away through the binoculars can look blotchy. Both are being worked on.
-- **Updating:** make a new package with the installer and extract it over the old one (delete the old `game_root` folder first).
+- **Already have v0.1?** On the [installer](https://davidwstt.github.io/mgsv-recomp/), use **"Already installed an older version? Just update"**: it downloads only the new files (about 240 MB, no discs needed). Extract to the SD root, replace the files and keep your `game_root` folder.
 >
 > **Bring your own legally‑owned game dump.** No game files are distributed here. Licensed under GPL‑3.0.
 
@@ -116,7 +116,7 @@ This project stands on the work of many people, with full credit:
 - **Menu Gráficos:** presets (Desempenho / Equilibrado / Qualidade) e opções de grama, arbustos, árvores distantes, sombras, objetos pequenos e desfoque de movimento.
 - **Clock automático:** o processador e a placa de vídeo só aceleram quando o jogo precisa.
 - **Problemas conhecidos:** o fps ainda cai um pouco nas bases com muita coisa na tela; algumas rochas vistas de longe pelo binóculo podem aparecer com manchas. Os dois estão sendo trabalhados.
-- **Para atualizar:** crie um pacote novo no instalador e extraia por cima do antigo (apague antes a pasta `game_root` antiga).
+- **Já tem a v0.1?** No [instalador](https://davidwstt.github.io/mgsv-recomp/), use o quadro **"Already installed an older version? Just update"**: ele baixa só os arquivos novos (uns 240 MB, sem precisar dos discos). Extraia na raiz do SD, substitua os arquivos e mantenha a pasta `game_root`.
 >
 > **Use a sua própria cópia legal do jogo.** Nenhum arquivo do jogo é distribuído aqui. Licenciado sob GPL‑3.0.
 
