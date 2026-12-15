@@ -101,6 +101,9 @@
     .note { color: var(--muted); font-size: .93rem; margin: 10px 0 0; }
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding-top: 8px; border-top: 1px solid var(--line); }
     footer p { margin: 6px 0; }
+    .hits { position: fixed; right: 14px; bottom: 14px; z-index: 5; display: block; line-height: 0; border-radius: 6px;
+      overflow: hidden; box-shadow: 0 6px 18px rgba(0, 0, 0, .5); opacity: .92; }
+    .hits:hover { opacity: 1; }
     @media (max-width: 560px) {
       section { padding: 18px 16px; border-radius: 14px; }
       button:not(.lang button), label.button { width: 100%; justify-content: center; margin-right: 0; }
@@ -229,6 +232,9 @@
     <p data-text="footer"></p>
   </footer>
 </main>
+<!-- mgsv-nx (2026-12-15, the user: a visit counter in the corner): hits.sh, no account and no cookies; each page load counts -->
+<a class="hits" href="https://hits.sh/davidwstt.github.io/mgsv-recomp/" target="_blank" rel="noopener" title="Visits / Visitas">
+  <img src="https://hits.sh/davidwstt.github.io/mgsv-recomp.svg?label=visitas&amp;color=d0142c&amp;labelColor=111111&amp;style=for-the-badge" alt="Visits" height="28"></a>
 <script type="module" src="./app.js"></script>
 <script type="module" src="./update_only.js"></script>
 <script type="module" src="./i18n.js"></script>
