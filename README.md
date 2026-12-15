@@ -1,188 +1,252 @@
-```text
-███╗   ███╗  ██████╗  ███████╗ ██╗   ██╗
-████╗ ████║ ██╔════╝  ██╔════╝ ██║   ██║
-██╔████╔██║ ██║  ███╗ ███████╗ ██║   ██║
-██║╚██╔╝██║ ██║   ██║ ╚════██║ ╚██╗ ██╔╝
-██║ ╚═╝ ██║ ╚██████╔╝ ███████║  ╚████╔╝
-╚═╝     ╚═╝  ╚═════╝  ╚══════╝   ╚═══╝
-        T H E   P H A N T O M   P A I N
-              → Nintendo Switch / PC
-```
+<div align="center">
 
-# MGSV Recomp — alpha (v0.2)
+<img src="icon.png" alt="MGSV Recomp" width="160">
 
-[![YouTube @Davidwstt](https://img.shields.io/badge/YouTube-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)](LICENSE)
-![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=for-the-badge)
+# MGSV Recomp
+
+### Metal Gear Solid V: The Phantom Pain — on the Nintendo Switch
+
+*A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
+
+[![Version](https://img.shields.io/badge/version-0.2-c8102e?style=for-the-badge)](#-whats-new-in-v02)
+[![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-e60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
+[![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-known-issues)
+[![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
+
+<a href="https://davidwstt.github.io/mgsv-recomp/"><img src="https://img.shields.io/badge/%E2%96%B6%20%20OPEN%20THE%20INSTALLER-111111?style=for-the-badge&labelColor=c8102e" alt="Open the installer" height="44"></a>
+&nbsp;
+<a href="https://www.youtube.com/@Davidwstt"><img src="https://img.shields.io/badge/YouTube-@Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube @Davidwstt" height="44"></a>
 
 **🇬🇧 English** · [🇧🇷 Português](#-português)
 
-Tool to recompile and run **Metal Gear Solid V: The Phantom Pain** (Xbox 360 version) on **PC** and **Nintendo Switch**, from **your own** game. · Ferramenta para recompilar e rodar o MGSV (Xbox 360) no **PC** e no **Switch**, a partir do **seu próprio** jogo.
+[What's new](#-whats-new-in-v02) · [Performance](#-performance) · [Install](#-install) · [Update](#-already-have-v01-just-update) · [Troubleshooting](#-troubleshooting) · [Roadmap](#-roadmap) · [Credits](#-credits)
+
+</div>
 
 ---
 
-## 🇬🇧 English
+> [!IMPORTANT]
+> **You need your own legal copy of the game** (the two Xbox 360 discs). No game discs, assets or data files are hosted here: the installer builds the package **in your browser**, from your files, and nothing from your game is uploaded anywhere.
 
-> ⚠️ **Alpha (v0.2).** Playable from start to finish: many missions were tested on a real Switch and all of them worked. Expect some bugs — drop a ⭐ and follow along to watch it grow.
+## 🆕 What's new in v0.2
 
-### 🆕 What's new in v0.2
+| | |
+|---|---|
+| ⚡ **Much faster** | Optimised build (PGO + LTO) and the Switch's 4th CPU core put to work |
+| 🎚️ **Graphics menu** | Presets (*Performance / Balanced / Quality*) and options for grass, bushes, distant trees, shadows, small objects and motion blur |
+| 🔋 **Automatic clocks** | CPU and GPU speed up only when the game needs it |
+| 🖥️ **720p option** | Sharper picture, chosen in the in‑game Graphics menu |
+| ✅ **Playable start to finish** | Many missions tested on a real Switch, all of them worked |
 
-- **Much faster on the Switch:** optimised build (PGO + LTO) and the 4th CPU core put to work.
-- **540p:** 27–30 fps, most of the time 30. **720p** (Graphics menu): 25–30 fps, 25–28 in bases with enemies.
-- **Graphics menu:** presets (Performance / Balanced / Quality) and options for grass, bushes, distant trees, shadows, small objects and motion blur.
-- **Automatic clocks:** the CPU and GPU speed up only when the game needs it.
-- **Known issues:** fps still drops a little in bases with a lot on screen; some rocks seen far away through the binoculars can look blotchy. Both are being worked on.
-- **Already have v0.1?** On the [installer](https://davidwstt.github.io/mgsv-recomp/), use **"Already installed an older version? Just update"**: it downloads only the new files (about 240 MB, no discs needed). Extract to the SD root, replace the files and keep your `game_root` folder.
->
-> **Bring your own legally‑owned game dump.** No game files are distributed here. Licensed under GPL‑3.0.
+## 📊 Performance
 
-### ❗ You need the game
+Measured on a real Nintendo Switch, handheld, v0.2:
 
-This repository **does not contain — and never will contain — the game**. No Konami files are distributed here.
+| Resolution | Open world | Bases with enemies |
+|:--|:--:|:--:|
+| **540p** *(default)* | 30 fps | 27–30 fps |
+| **720p** *(Graphics menu)* | 28–30 fps | 25–28 fps |
 
-To use it you need **your own legal copy** of MGSV for Xbox 360 (your disc / your dump). The tool builds the port **on your machine**, from your files. No game data is uploaded here.
+## 🎮 Install
 
-### 🎮 How to use
+**What you need:** a Switch that runs homebrew, an SD card with about 12 GB free, and your two MGSV Xbox 360 discs (**Region Free** copy) as `.iso` files.
 
-> 👉 **Installer:** https://davidwstt.github.io/mgsv-recomp/
-> *(Everything runs in your browser — nothing from your game is sent anywhere.)*
+1. Open the **[installer](https://davidwstt.github.io/mgsv-recomp/)** on a PC.
+2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game and the DLC by itself.
+3. Click **Create `mgsv-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
+4. **Extract the zip to the root of the SD card** (`sdmc:/`).
+5. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start MGSV from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
 
-1. **Extract your 2 Xbox 360 discs** of MGSV (you must own the game).
-2. Open the **[installer](https://davidwstt.github.io/mgsv-recomp/)**.
-3. **Step 1 — Game:** pick the **DVD2** (the `.iso`, or the folder with `Default.xex` + `master/`).
-4. **Step 2 — DLC:** pick the **4 install packages from DVD1** (in `content/0000000000000000/4B4E085E/00000002/`).
-5. **Step 3 — Create:** click **Create `mgsv-nx.zip`**. It downloads the NRO + shaders and builds the package with your data.
-6. **Extract `mgsv-nx.zip` to the root of the SD card** (`sdmc:/`) and launch it via Homebrew (with full RAM — applet mode doesn't have enough memory).
+## 🔄 Already have v0.1? Just update
 
-> Next: more **performance** (bases), a steadier **720p**, and picture fixes.
+No discs needed. On the **[installer](https://davidwstt.github.io/mgsv-recomp/)**, use the box at the top, **“Already installed an older version? Just update”**:
 
-### 📺 Follow on the channel
+1. It downloads only the new files (program, shaders, settings — about 230 MB).
+2. Extract the zip to the root of the SD card and **replace** the files.
+3. **Keep** your `switch/mgsv-nx/game_root` folder: the game files do not change.
 
-**Updates drop on YouTube first.** Subscribe and hit the 🔔 so you don't miss a new version:
+## ⚠️ Known issues
 
-[![Subscribe to @Davidwstt](https://img.shields.io/badge/▶%20Subscribe-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
+- The frame rate still drops a little in bases with a lot on screen.
+- Some rocks seen far away through the binoculars can look blotchy.
+- It is an alpha: expect other bugs, and please [report them](#-help-with-logs).
 
-And here on the repo:
+## 🩺 Troubleshooting
 
-- Leave a **⭐ Star**.
-- Click **Watch → All Activity** to be notified of new versions.
+<details>
+<summary><b>“Different version / not supported”</b></summary>
 
-### 🩺 Error creating the package?
+Only the **Region Free (RF)** copy works for now: its DVD2 `Default.xex` has the SHA‑256 `8cc81ac9…0b41ee` (36,884,480 bytes). The installer shows your game's SHA‑256 — send it to us so we can look at supporting more versions.
+</details>
 
-**Which game version works:** only the **Region Free (RF)** copy — the `Default.xex` must have the SHA-256 `8cc81ac9…0b41ee` (**36,884,480 bytes**). If yours is different, it's **another version/dump** and does not work here yet. The installer shows **your** game's SHA-256 — **copy it and send it to us**, so we can look at supporting more versions.
+<details>
+<summary><b>“That's DVD1”</b></summary>
 
-Most common errors:
+Both discs have a `Default.xex` of the same size. The game is on **DVD2** (the one with the `master/` folder). Picking both `.iso` files at once avoids the mix‑up.
+</details>
 
-- **"different version / not supported":** your dump is a different version/region (see above).
-- **"missing file" / incomplete copy:** choose the **complete** extracted DVD2 folder (with `Default.xex` **and** the `master/` folder), not just the `Default.xex`.
-- **Any other error (including "undefined"):** on the page, click **📋 Copy log to report** and paste it into an Issue — the installer now shows the detailed error.
+<details>
+<summary><b>Missing file / incomplete copy</b></summary>
 
-### 🙏 Help by sending logs
+Use the complete `.iso` files, not single files copied out of them.
+</details>
 
-The best way to help is to send **logs** of what happens on your machine/Switch — did it crash? glitched graphics? sound? With logs we find and fix problems **much faster**.
+<details>
+<summary><b>Any other error</b></summary>
 
-How to send:
+On the installer page click **📋 Copy log to report** and paste it into an [Issue](../../issues/new/choose).
+</details>
 
-1. **Installer error (in the browser):** click **📋 Copy log to report** on the page.
-2. **In‑game bug (on the Switch):** grab the log the game writes to the SD card, in `switch/mgsv-nx/`.
-3. Open an **Issue** using the **"Test report / log"** template, paste the log, and tell us what you were doing.
+## 🙏 Help with logs
 
-> Logs are diagnostic text. **Check before pasting and remove any personal data** (paths with your username, console IP, etc.).
+Logs make bugs much faster to find and fix.
 
-### 📜 License & credits
+1. **Installer error:** click **📋 Copy log to report** on the page.
+2. **In‑game bug:** copy the `switch/mgsv-nx/logs` folder from the SD card.
+3. Open an [Issue](../../issues/new/choose) with the **Test report / log** template and say what you were doing.
 
-Project by **[Davidwstt](https://www.youtube.com/@Davidwstt)** on YouTube. Made with lots of AI and faith. 🤖🙏
+> [!NOTE]
+> Logs are diagnostic text. Look through them before posting and remove anything personal.
 
-Licensed under **GPL‑3.0** — see the [LICENSE](LICENSE) file.
+## 🗺️ Roadmap
 
-This project stands on the work of many people, with full credit:
+- [x] Boots and plays on the Switch, start to finish
+- [x] Graphics menu, presets and automatic clocks
+- [x] Optimised build (PGO + LTO)
+- [ ] More performance in bases
+- [ ] Steadier 720p (resolution that adapts by itself)
+- [ ] Picture fixes (distant rocks)
 
-- **Renut** (renderer) — reuse permitted by the author.
-- The **ultimate base** (`renut_nx_ultimate_base`) and **renut‑nx**.
-- The ports whose fixes the base carries, among them: **sa2‑nx**, **NetherSX2_nx**, **battd_nx** and the **bejeweled3‑nx / zuma** ports.
+Updates come out on **[YouTube](https://www.youtube.com/@Davidwstt)** first — subscribe and hit 🔔. Here: leave a ⭐ and use **Watch → All Activity**.
 
-*Metal Gear Solid V: The Phantom Pain* and related marks belong to **Konami**. This is a fan‑made preservation/port project, **non‑profit**, **not affiliated with or endorsed by Konami**; it **does not distribute game data** — each person uses their own legal copy. **If any rights holder requests it, the project is removed immediately.** See the [full notice](docs/AVISO.md).
+## 🤝 Credits
+
+A project by **[Davidwstt](https://www.youtube.com/@Davidwstt)**, made with lots of AI and faith. 🤖🙏
+
+Built on the work of many people:
+
+- **ReXGlue** — the Xbox 360 static recompiler toolkit
+- **Renut** — the renderer (reuse permitted by its author)
+- **renut_nx_ultimate_base** and **renut‑nx** — the Switch base
+- The ports whose fixes the base carries: **sa2‑nx**, **NetherSX2_nx**, **battd_nx**, **bejeweled3‑nx / zuma**
+- The web installer: **renut_nx_ultimate_installer** (from the rr6‑nx, kameo‑nx and bejeweled3‑nx installers, ChanseyIsTheBest) and the nfsmw‑nx installer's download flow (StevensND)
+
+## ⚖️ License & legal
+
+Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
+
+*Metal Gear Solid V: The Phantom Pain* and related marks belong to **Konami**. This is a non‑profit, fan‑made preservation project, **not affiliated with or endorsed by Konami**. No game discs or data files are distributed here: everyone uses their own legal copy. **If any rights holder asks, the project is taken down immediately.** See the [full notice](docs/AVISO.md).
 
 ---
+
+<div align="center">
 
 ## 🇧🇷 Português
 
-> ⚠️ **Alpha (v0.2).** Dá pra jogar do começo ao fim: várias missões foram testadas num Switch de verdade e todas funcionaram. Ainda pode ter erros — dê uma ⭐ e acompanhe pra ver evoluir.
+</div>
+
+> [!IMPORTANT]
+> **Você precisa ter a sua própria cópia legal do jogo** (os dois discos de Xbox 360). Nenhum disco, arquivo ou dado do jogo fica aqui: o instalador monta o pacote **no seu navegador**, a partir dos seus arquivos, e nada do seu jogo é enviado para lugar nenhum.
 
 ### 🆕 Novidades da v0.2
 
-- **Bem mais rápido no Switch:** versão otimizada (PGO + LTO) e o 4º núcleo do processador trabalhando.
-- **540p:** 27–30 fps, na maior parte do tempo 30. **720p** (menu Gráficos): 25–30 fps, 25–28 nas bases com inimigos.
-- **Menu Gráficos:** presets (Desempenho / Equilibrado / Qualidade) e opções de grama, arbustos, árvores distantes, sombras, objetos pequenos e desfoque de movimento.
-- **Clock automático:** o processador e a placa de vídeo só aceleram quando o jogo precisa.
-- **Problemas conhecidos:** o fps ainda cai um pouco nas bases com muita coisa na tela; algumas rochas vistas de longe pelo binóculo podem aparecer com manchas. Os dois estão sendo trabalhados.
-- **Já tem a v0.1?** No [instalador](https://davidwstt.github.io/mgsv-recomp/), use o quadro **"Already installed an older version? Just update"**: ele baixa só os arquivos novos (uns 240 MB, sem precisar dos discos). Extraia na raiz do SD, substitua os arquivos e mantenha a pasta `game_root`.
->
-> **Use a sua própria cópia legal do jogo.** Nenhum arquivo do jogo é distribuído aqui. Licenciado sob GPL‑3.0.
+| | |
+|---|---|
+| ⚡ **Bem mais rápido** | Versão otimizada (PGO + LTO) e o 4º núcleo do processador do Switch trabalhando |
+| 🎚️ **Menu Gráficos** | Presets (*Desempenho / Equilibrado / Qualidade*) e opções de grama, arbustos, árvores distantes, sombras, objetos pequenos e desfoque de movimento |
+| 🔋 **Clock automático** | O processador e a placa de vídeo só aceleram quando o jogo precisa |
+| 🖥️ **Opção 720p** | Imagem mais nítida, escolhida no menu Gráficos do jogo |
+| ✅ **Jogável do começo ao fim** | Várias missões testadas num Switch de verdade, todas funcionaram |
 
-### ❗ Você precisa ter o jogo
+### 📊 Desempenho
 
-Este repositório **não contém — e nunca vai conter — o jogo**. Nenhum arquivo da Konami é distribuído aqui.
+Medido num Nintendo Switch de verdade, no modo portátil, v0.2:
 
-Para usar, você precisa da **sua própria cópia legal** do MGSV de Xbox 360 (seu disco / seu dump). A ferramenta gera o port **na sua máquina**, a partir dos seus arquivos. Nada de jogo sobe pra cá.
+| Resolução | Mundo aberto | Bases com inimigos |
+|:--|:--:|:--:|
+| **540p** *(padrão)* | 30 fps | 27–30 fps |
+| **720p** *(menu Gráficos)* | 28–30 fps | 25–28 fps |
 
-### 🎮 Como usar
+### 🎮 Instalar
 
-> 👉 **Instalador:** https://davidwstt.github.io/mgsv-recomp/
-> *(Tudo roda no seu navegador — nada do seu jogo é enviado pra lugar nenhum.)*
+**O que precisa:** um Switch que rode homebrew, um cartão SD com uns 12 GB livres e os seus dois discos do MGSV de Xbox 360 (cópia **Region Free**) em `.iso`.
 
-1. **Extraia os seus 2 discos** de Xbox 360 do MGSV (você precisa ter o jogo).
-2. Abra o **[instalador](https://davidwstt.github.io/mgsv-recomp/)**.
-3. **Passo 1 — Jogo:** selecione o **DVD2** (o `.iso`, ou a pasta com `Default.xex` + `master/`).
-4. **Passo 2 — DLC:** selecione os **4 pacotes de instalação do DVD1** (ficam em `content/0000000000000000/4B4E085E/00000002/`).
-5. **Passo 3 — Criar:** clique em **Criar `mgsv-nx.zip`**. Ele baixa a NRO + shaders e monta o pacote com os seus dados.
-6. **Extraia o `mgsv-nx.zip` na raiz do SD** do Switch (`sdmc:/`) e rode via Homebrew (com a RAM cheia — modo applet não tem memória suficiente).
+1. Abra o **[instalador](https://davidwstt.github.io/mgsv-recomp/)** num PC.
+2. **Escolha o jogo:** selecione **os dois** `.iso` de uma vez (DVD1 + DVD2). O instalador acha o jogo e as DLCs sozinho.
+3. Clique em **Create `mgsv-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
+4. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
+5. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo e inicie o MGSV pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, espaço de endereço **39‑bit**). O modo applet não tem memória suficiente.
 
-> Próximos passos: mais **desempenho** (bases), **720p** mais estável e correções de imagem.
+### 🔄 Já tem a v0.1? Só atualize
 
-### 📺 Acompanhe no canal
+Não precisa dos discos. No **[instalador](https://davidwstt.github.io/mgsv-recomp/)**, use o quadro do topo, **“Already installed an older version? Just update”**:
 
-As **atualizações saem primeiro no YouTube**. Se inscreve e ativa o 🔔 pra não perder nenhuma versão nova:
+1. Ele baixa só os arquivos novos (programa, shaders e configuração — uns 230 MB).
+2. Extraia o zip na raiz do SD e **substitua** os arquivos.
+3. **Mantenha** a pasta `switch/mgsv-nx/game_root`: os arquivos do jogo não mudam.
 
-[![Inscreva-se no canal @Davidwstt](https://img.shields.io/badge/▶%20Inscreva--se-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
+### ⚠️ Problemas conhecidos
 
-E aqui no repositório:
+- O fps ainda cai um pouco nas bases com muita coisa na tela.
+- Algumas rochas vistas de longe pelo binóculo podem aparecer com manchas.
+- É um alpha: pode haver outros erros — [mande os logs](#-ajude-com-logs).
 
-- Dê uma **⭐ Star**.
-- Clique em **Watch → All Activity** pra ser avisado das versões novas.
+### 🩺 Deu erro?
 
-### 🩺 Deu erro ao criar o pacote?
+<details>
+<summary><b>“Versão diferente / not supported”</b></summary>
 
-**Qual versão do jogo funciona:** só a cópia **Region Free (RF)** — o `Default.xex` precisa ter o SHA-256 `8cc81ac9…0b41ee` (**36.884.480 bytes**). Se o seu for diferente, é **outra versão/dump** e ainda não funciona aqui. O instalador mostra o SHA-256 do **seu** jogo — **copie e mande pra gente** que dá pra avaliar adicionar suporte a mais versões.
+Por enquanto só a cópia **Region Free (RF)** funciona: o `Default.xex` do DVD2 tem o SHA‑256 `8cc81ac9…0b41ee` (36.884.480 bytes). O instalador mostra o SHA‑256 do seu jogo — mande pra gente avaliar outras versões.
+</details>
 
-Erros mais comuns:
+<details>
+<summary><b>“That's DVD1”</b></summary>
 
-- **"versão diferente / not supported":** seu dump é de outra versão/região (veja acima).
-- **"falta arquivo" / cópia incompleta:** escolha a pasta **completa** do DVD2 extraído (com `Default.xex` **e** a pasta `master/`), não só o `Default.xex`.
-- **Qualquer outro erro (inclusive "undefined"):** na página, clique em **📋 Copy log to report** e cole numa Issue — agora o instalador mostra o erro detalhado.
+Os dois discos têm um `Default.xex` do mesmo tamanho. O jogo está no **DVD2** (o que tem a pasta `master/`). Escolher os dois `.iso` de uma vez evita a confusão.
+</details>
 
-### 🙏 Ajude mandando logs
+<details>
+<summary><b>Falta arquivo / cópia incompleta</b></summary>
 
-A melhor forma de ajudar é mandar **logs** do que acontece na sua máquina/Switch — travou? bugou a imagem? o som? Com os logs a gente acha e conserta os problemas **muito mais rápido**.
+Use os `.iso` completos, não arquivos soltos copiados de dentro deles.
+</details>
 
-Como mandar:
+<details>
+<summary><b>Qualquer outro erro</b></summary>
 
-1. **Erro no instalador (no navegador):** clique em **📋 Copy log to report** na página.
-2. **Bug no jogo (no Switch):** pegue o log que o jogo grava no SD, na pasta `switch/mgsv-nx/`.
-3. Abra uma **Issue** com o modelo **"Relatório de teste / log"**, cole o log e conte o que você estava fazendo.
+Na página do instalador, clique em **📋 Copy log to report** e cole numa [Issue](../../issues/new/choose).
+</details>
 
-> Os logs são texto de diagnóstico. **Dê uma olhada antes de colar e tire qualquer dado pessoal** (caminhos com seu nome de usuário, IP do console, etc.).
+### 🙏 Ajude com logs
 
-### 📜 Licença e créditos
+Com os logs, os erros são achados e corrigidos muito mais rápido.
 
-Projeto por **[Davidwstt](https://www.youtube.com/@Davidwstt)** no YouTube. Feito com muita IA e fé. 🤖🙏
+1. **Erro no instalador:** clique em **📋 Copy log to report** na página.
+2. **Erro no jogo:** copie a pasta `switch/mgsv-nx/logs` do cartão SD.
+3. Abra uma [Issue](../../issues/new/choose) com o modelo **Relatório de teste / log** e conte o que você estava fazendo.
 
-Licenciado sob **GPL‑3.0** — veja o arquivo [LICENSE](LICENSE).
+> [!NOTE]
+> Os logs são texto de diagnóstico. Dê uma olhada antes de postar e tire qualquer dado pessoal.
 
-Este projeto é construído sobre o trabalho de muita gente, com todo o crédito:
+### 🗺️ Próximos passos
 
-- **Renut** (renderer) — reuso permitido pelo autor.
-- A **ultimate base** (`renut_nx_ultimate_base`) e o **renut‑nx**.
-- Os ports cujos fixes a base carrega, entre eles: **sa2‑nx**, **NetherSX2_nx**, **battd_nx** e os ports **bejeweled3‑nx / zuma**.
+- [x] Abre e roda no Switch, do começo ao fim
+- [x] Menu Gráficos, presets e clock automático
+- [x] Versão otimizada (PGO + LTO)
+- [ ] Mais desempenho nas bases
+- [ ] 720p mais estável (resolução que se ajusta sozinha)
+- [ ] Correções de imagem (rochas distantes)
 
-*Metal Gear Solid V: The Phantom Pain* e marcas relacionadas pertencem à **Konami**. Este é um projeto de preservação/port **feito por fãs, sem fins lucrativos**, **não afiliado nem endossado pela Konami**; ele **não distribui dados do jogo** — cada pessoa usa a própria cópia legal. **Se qualquer detentor de direitos solicitar, o projeto é removido imediatamente.** Veja o [AVISO completo](docs/AVISO.md).
+As atualizações saem primeiro no **[YouTube](https://www.youtube.com/@Davidwstt)** — se inscreve e ativa o 🔔. Aqui: deixe uma ⭐ e use **Watch → All Activity**.
+
+### 🤝 Créditos
+
+Um projeto de **[Davidwstt](https://www.youtube.com/@Davidwstt)**, feito com muita IA e fé. 🤖🙏
+
+Construído sobre o trabalho de muita gente — veja a [lista completa](#-credits) acima.
+
+### ⚖️ Licença e aviso legal
+
+Licenciado sob **GPL‑3.0** — veja o [LICENSE](LICENSE).
+
+*Metal Gear Solid V: The Phantom Pain* e marcas relacionadas pertencem à **Konami**. Este é um projeto de preservação **feito por fãs, sem fins lucrativos**, **não afiliado nem endossado pela Konami**. Nenhum disco ou dado do jogo é distribuído aqui: cada pessoa usa a própria cópia legal. **Se qualquer detentor de direitos pedir, o projeto é removido imediatamente.** Veja o [aviso completo](docs/AVISO.md).
