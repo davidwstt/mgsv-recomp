@@ -9,7 +9,7 @@
               → Nintendo Switch / PC
 ```
 
-# MGSV Recomp — alpha
+# MGSV Recomp — alpha (v0.2)
 
 [![YouTube @Davidwstt](https://img.shields.io/badge/YouTube-%40Davidwstt-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@Davidwstt)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=for-the-badge)](LICENSE)
@@ -23,7 +23,16 @@ Tool to recompile and run **Metal Gear Solid V: The Phantom Pain** (Xbox 360 ver
 
 ## 🇬🇧 English
 
-> ⚠️ **Early stage (alpha).** It already boots and runs, but it still **crashes** at times and the **intro audio is muted** (a temporary guard against a sound bug, to protect your speakers). Don't expect it to be 100% yet — drop a ⭐ and follow along to watch it grow.
+> ⚠️ **Alpha (v0.2).** Playable from start to finish: many missions were tested on a real Switch and all of them worked. Expect some bugs — drop a ⭐ and follow along to watch it grow.
+
+### 🆕 What's new in v0.2
+
+- **Much faster on the Switch:** optimised build (PGO + LTO) and the 4th CPU core put to work.
+- **540p:** 27–30 fps, most of the time 30. **720p** (Graphics menu): 25–30 fps, 25–28 in bases with enemies.
+- **Graphics menu:** presets (Performance / Balanced / Quality) and options for grass, bushes, distant trees, shadows, small objects and motion blur.
+- **Automatic clocks:** the CPU and GPU speed up only when the game needs it.
+- **Known issues:** fps still drops a little in bases with a lot on screen; some rocks seen far away through the binoculars can look blotchy. Both are being worked on.
+- **Updating:** make a new package with the installer and extract it over the old one (delete the old `game_root` folder first).
 >
 > **Bring your own legally‑owned game dump.** No game files are distributed here. Licensed under GPL‑3.0.
 
@@ -45,7 +54,7 @@ To use it you need **your own legal copy** of MGSV for Xbox 360 (your disc / you
 5. **Step 3 — Create:** click **Create `mgsv-nx.zip`**. It downloads the NRO + shaders and builds the package with your data.
 6. **Extract `mgsv-nx.zip` to the root of the SD card** (`sdmc:/`) and launch it via Homebrew (with full RAM — applet mode doesn't have enough memory).
 
-> Alpha focus: **stability** (fix crashes and audio) and **performance**.
+> Next: more **performance** (bases), a steadier **720p**, and picture fixes.
 
 ### 📺 Follow on the channel
 
@@ -98,7 +107,16 @@ This project stands on the work of many people, with full credit:
 
 ## 🇧🇷 Português
 
-> ⚠️ **Projeto em fase inicial (alpha).** Já inicia e roda, mas ainda **trava** em alguns momentos e o **áudio da abertura está mudo** (uma proteção temporária contra um bug de som, pra não estourar o alto‑falante). Não espere algo 100% ainda — dê uma ⭐ e acompanhe pra ver evoluir.
+> ⚠️ **Alpha (v0.2).** Dá pra jogar do começo ao fim: várias missões foram testadas num Switch de verdade e todas funcionaram. Ainda pode ter erros — dê uma ⭐ e acompanhe pra ver evoluir.
+
+### 🆕 Novidades da v0.2
+
+- **Bem mais rápido no Switch:** versão otimizada (PGO + LTO) e o 4º núcleo do processador trabalhando.
+- **540p:** 27–30 fps, na maior parte do tempo 30. **720p** (menu Gráficos): 25–30 fps, 25–28 nas bases com inimigos.
+- **Menu Gráficos:** presets (Desempenho / Equilibrado / Qualidade) e opções de grama, arbustos, árvores distantes, sombras, objetos pequenos e desfoque de movimento.
+- **Clock automático:** o processador e a placa de vídeo só aceleram quando o jogo precisa.
+- **Problemas conhecidos:** o fps ainda cai um pouco nas bases com muita coisa na tela; algumas rochas vistas de longe pelo binóculo podem aparecer com manchas. Os dois estão sendo trabalhados.
+- **Para atualizar:** crie um pacote novo no instalador e extraia por cima do antigo (apague antes a pasta `game_root` antiga).
 >
 > **Use a sua própria cópia legal do jogo.** Nenhum arquivo do jogo é distribuído aqui. Licenciado sob GPL‑3.0.
 
@@ -120,7 +138,7 @@ Para usar, você precisa da **sua própria cópia legal** do MGSV de Xbox 360 (s
 5. **Passo 3 — Criar:** clique em **Criar `mgsv-nx.zip`**. Ele baixa a NRO + shaders e monta o pacote com os seus dados.
 6. **Extraia o `mgsv-nx.zip` na raiz do SD** do Switch (`sdmc:/`) e rode via Homebrew (com a RAM cheia — modo applet não tem memória suficiente).
 
-> Foco do alpha: **estabilizar** (tirar travadas, consertar o áudio) e **performance**.
+> Próximos passos: mais **desempenho** (bases), **720p** mais estável e correções de imagem.
 
 ### 📺 Acompanhe no canal
 

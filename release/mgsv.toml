@@ -12,6 +12,12 @@ msaa_level = 1
 # Frame rate cap: "30" (the default; the Switch target) or "Off".
 frame_cap = "30"
 
+# Grass shimmer fix (mgsv-nx 2026-12-13): the grass fades its alpha with a screen-space dither that crawls when you
+# walk (it shimmers at any resolution; there is no TAA). true = a hard alpha cutout instead, no shimmer; false = the
+# dither, exactly as the game draws it. A picture change (the soft LOD fade becomes a harder cutout): your choice.
+# 2026-12-13: false. The flicker was mgsv_grass_keep_percent's cut (fixed); true only for a hard edge.
+mgsv_grass_no_screendoor = false
+
 # Language: 1 = English, 2 = Japanese.
 user_language = 1
 
@@ -23,16 +29,53 @@ input_joycon_sideways = false
 # With it, a single Joy-Con's stick is turned for the sideways grip.
 input_joycon_sideways_stick = false
 
+# The game's camera motion blur: true (as on the Xbox 360) or false (off, the default here: sharper when turning, and
+# five fewer full-screen GPU passes).
+mgsv_motion_blur = false
+
+# Percent of each tuft's leaves drawn: 100 = all, as on the Xbox 360. Less (30, say) saves GPU work, but a shrub is
+# then two flat leaves, which vanish when seen from their side: they seem to blink as the camera turns.
+mgsv_grass_keep_percent = 100
+# How far the vegetation goes, in metres from the camera: full up to half of it, then thinner; each plant rises from the
+# ground as you come near. Binoculars see farther. 0 = the game's own.
+mgsv_grass_distance_m = 60
+# Plants that the game itself draws this far or farther, in metres, keep that distance: bushes to 350 m and the flat
+# trees to 500 m, which the 3D trees replace at 70 m. 400 = only the flat trees (lighter); 100000 = none of them.
+mgsv_grass_far_m = 50
+# Bushes always dissolve between their levels of detail (2026-12-13)
+mgsv_bush_dissolve = true
+# Each tuft's own reach, in percent of the game's: 200 fills the grass up to that distance (the game thins it out).
+mgsv_grass_reach_percent = 200
+
 # Button mapping: the Switch buttons that press each Xbox button. Empty = default.
 # Buttons: A B X Y L R ZL ZR PLUS MINUS LSTICK RSTICK UP DOWN LEFT RIGHT SL SR NONE. Example: a = "B, ZR"
 
-# Speaker guard (mgsv-nx, 2026-12-09): the game's recompiled Wwise/Vorbis decode has a codegen-correctness bug that
-# writes garbage float samples (peaks ~1e32, confirmed the same on PC x86 and the Switch ARM) into the opening-cutscene
-# music; without this guard the stereo fold clamps them to a full-scale square wave that can damage the speaker. With it
-# on, any non-finite or wildly out-of-range sample (|v| > 8.0) is silenced before the fold, so the broken music goes
-# quiet instead of blowing up. Real audio never approaches 8.0, so every other scene is untouched. Leave it on until the
-# generated Vorbis code is fixed. 0 = off (DANGER: restores the blown audio).
-audio_speaker_guard = 1
+# The 3D image's height (2026-12-14, the user: 540 + FSR in handheld mode, 720 on the TV): the HUD and the text stay at the
+# display's own resolution and FSR 1 scales the image to it. 720 = no scaling. Also in the game menu.
+banjo_renut_render_height_handheld = 540
+banjo_renut_render_height_docked = 720
+# The picture sent to the TV: 720 (the console scales it; lighter) or 1080.
+banjo_renut_display_height_docked = 720
+banjo_renut_upscale_filter = 2
+
+# More of the picture's options, all in the game menu's Graphics tab (2026-12-14).
+# The frames per second in the top left corner.
+banjo_show_fps = false
+# The low grass; false: none (bushes and trees stay).
+mgsv_grass = true
+# How far bushes and the flat trees of the horizon are drawn, in metres. 0 = the game's own (500 m); bushes: -1 = none.
+mgsv_bush_distance_m = 150
+mgsv_tree_distance_m = 0
+# [With sys-clk or Horizon OC] The clocks by need: 0 = off, 1 = up to 1428 / 614 / 1600 MHz, 2 = up to 1785 / 768 / 1600.
+mgsv_auto_clock = 2
+# Objects of this many indices or fewer cast no shadow: 0 = all cast one, 600 = fewer shadows, 1000000 = none at all.
+banjo_renut_shadow_cull_indices = 192
+# How far the sun and the moon cast shadows, in percent of the game's own distance: 100 = the game's own; 0 = none, and
+# the game does not work them out (lighter on the processor than the line above at 1000000).
+mgsv_sun_shadow_percent = 100
+# How far small things (a box under 8 m: rocks, crates) are drawn, in percent of the game's own distance: 100 = the game's
+# own; 40 = the Performance preset. Houses, villages and big rocks keep theirs (the binoculars).
+mgsv_small_object_percent = 100
 
 # Port 404: exact event wakes for SignalObjectAndWait / PulseEvent. Console run 7 (2026-12-09) froze in a load with
 # the job threads parked in NtSignalAndWaitForSingleObjectEx (sub_83C22EB0) and the main thread yield-spinning
@@ -42,6 +85,10 @@ thread_event_pulse_exact = true
 # A test run: the log next to the NRO (mgsv.log) and Renut's 10 s report lines.
 log_level = "info"
 log_file_writer = true
+
+# O quarto nucleo para os trabalhadores do jogo (console_run35: funcionou, som igual).
+banjo_system_core = 2
+switch_thread_cores = "Main XThread=0x7,AK::=0x7,XMA Decoder=0x7,main (UI)=0x7"
 
 [input_p1]
 a = ""
@@ -60,11 +107,3 @@ up = ""
 down = ""
 left = ""
 right = ""
-
-# The game's camera motion blur: true (as on the Xbox 360) or false (off, the default here: sharper when turning, and
-# five fewer full-screen GPU passes).
-mgsv_motion_blur = false
-
-# Percent of the ground vegetation (grass and shrubs) drawn, spread evenly: 100 = all, as on the Xbox 360; 30 = the
-# default here (less GPU work); 0 = none.
-mgsv_grass_keep_percent = 30

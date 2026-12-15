@@ -1,14 +1,15 @@
 {
- "version": "0.1.0",
+ "version": "0.2.0",
  "builds": [
   {
    "edition": "Xbox 360 disc (DVD2)",
    "xex_sha256": "8cc81ac91d64e4497f3608d61e752ad606ff9c7bb629f012752e98204b0b41ee",
    "nro": [
     "mgsv-nx.nro.part00",
-    "mgsv-nx.nro.part01"
+    "mgsv-nx.nro.part01",
+    "mgsv-nx.nro.part02"
    ],
-   "nro_sha256": "62723e75b5f33ab996d04027b651c7f19c963dba1d275eda34f5613fd8f0786a",
+   "nro_sha256": "7857dbfd451d0873adba40d0df8f160b2855082664a2a2d52dea9b4837e9d430",
    "files": [
     {
      "path": "deko3d_glsl.bin",
@@ -18,12 +19,12 @@
     {
      "path": "deko3d_shaders.bin",
      "source": "deko3d_shaders.bin",
-     "sha256": "99702bfc77186deb04f60e2e77d8230d7600ec3108fa41f752f7cb3850b9dcbf"
+     "sha256": "f92dc8323a40bdcc6988ad88bad91678941613f1fe6ad5438d3500dd9d7196e6"
     },
     {
      "path": "mgsv.toml",
      "source": "mgsv.toml",
-     "sha256": "ef810aa0e786e01d17c8ebecd3db1639fbedb5e584a00bfaeafdaa05202bdc25"
+     "sha256": "98c41b08c44594134b0317f0b22b3989275b85fdbec8ca46b61be938a73b2d95"
     }
    ]
   }
