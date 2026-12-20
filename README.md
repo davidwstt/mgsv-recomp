@@ -52,7 +52,7 @@ Measured on a real Nintendo Switch, handheld, v0.2:
 **What you need:** a Switch that runs homebrew, an SD card with about 12 GB free, and your two MGSV Xbox 360 discs (**Region Free** copy) as `.iso` files.
 
 1. Open the **[installer](https://davidwstt.github.io/mgsv-recomp/)** on a PC.
-2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game and the DLC by itself.
+2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game (DVD2) and its install data (DVD1) by itself. Ground Zeroes is a separate game, not a DLC: do not add it.
 3. Click **Create `mgsv-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
 4. **Extract the zip to the root of the SD card** (`sdmc:/`).
 5. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start MGSV from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.

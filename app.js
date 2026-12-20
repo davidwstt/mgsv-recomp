@@ -87,7 +87,7 @@ function note(line) { diag.push(line); }
 function copyLog() {
   const parts = ['=== MGSV Recomp — log ===', ...diag, ''];
   if (detected && !detected.hidden && detected.textContent) parts.push(`game: ${detected.textContent}`);
-  if (dlcDetected && !dlcDetected.hidden && dlcDetected.textContent) parts.push(`DLC: ${dlcDetected.textContent}`);
+  if (dlcDetected && !dlcDetected.hidden && dlcDetected.textContent) parts.push(`DVD1: ${dlcDetected.textContent}`);
   const lines = [...logBox.querySelectorAll('div')].map((d) => d.textContent);
   if (lines.length) parts.push('', ...lines);
   const text = parts.join('\n');
@@ -249,7 +249,8 @@ async function chooseDlc(list) {
     show('bad', 'None of these is an Xbox 360 package.', dlcDetected);
     return;
   }
-  show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.`, dlcDetected);
+  show('good', `DVD1: ${kept.length} install package${kept.length === 1 ? '' : 's'} found (they go to switch/${g.package}/dlc/). / ` +
+    `DVD1: ${kept.length} pacote${kept.length === 1 ? '' : 's'} de instalação.`, dlcDetected);
   dlc = kept;
   updateCreate();
 }

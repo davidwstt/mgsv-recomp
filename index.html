@@ -145,7 +145,7 @@
     <label class="button" for="iso" data-i18n="s1_one">② Just one disc image (DVD2)</label>
     <input id="discs" type="file" accept=".iso,.ISO" multiple>
     <input id="iso" type="file" accept=".iso">
-    <p class="note" data-i18n="s1_note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the DLC on DVD1 for you, so you don't need to know which disc is which. Option ② is for just the DVD2 <code>.iso</code>. <span data-text="game"></span></p>
+    <p class="note" data-i18n="s1_note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the install data on DVD1 for you, so you don't need to know which disc is which. Option ② is for just the DVD2 <code>.iso</code>. <span data-text="game"></span></p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
   </section>
@@ -166,7 +166,7 @@
     <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
     <input id="dlc" type="file" multiple>
     <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note" data-i18n="s2_note"><strong>Required:</strong> without these the game asks for "disc 1". Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
+    <p class="note" data-i18n="s2_note"><strong>Required:</strong> without these the game asks for "disc 1". Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span><br><strong>These are the 4 install packages of The Phantom Pain's own DVD1, not a DLC.</strong> Do not add Metal Gear Solid V: Ground Zeroes or any other game here: it has its own installer.</p>
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
