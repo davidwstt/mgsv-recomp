@@ -161,12 +161,12 @@
     <div class="detected" id="update-detected" hidden></div>
   </section>
   <section id="dlc-step">
-    <h2><span class="n">2</span><span data-i18n="s2_h">Add the DLC (optional)</span></h2>
+    <h2><span class="n">2</span><span data-i18n="s2_h">Add DVD1 (required)</span></h2>
     <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
     <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
     <input id="dlc" type="file" multiple>
     <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note" data-i18n="s2_note">Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
+    <p class="note" data-i18n="s2_note"><strong>Required:</strong> without these the game asks for "disc 1". Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span></p>
     <div class="chosen" id="dlc-chosen">None.</div>
     <div class="detected" id="dlc-detected" hidden></div>
   </section>
@@ -198,7 +198,7 @@
       <span id="leave-out-text">Leave out the files this port never uses (recommended).</span></label>
     <button id="create" class="primary" disabled>Create the zip</button>
     <p class="note" data-i18n="s3_note">The Switch runtime and the game's shaders are downloaded and bundled with your game's own files into
-      the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.</p>
+      the zip — everything stays in this browser, nothing is uploaded. The zip downloads as it is written.<br><strong>Before you start:</strong> about 15 GB free on the drive you save to; use Chrome or Edge on a computer (not a phone, not a private window); keep this tab open and in front, and the computer plugged in, until it says "Finished" (10 to 40 minutes).</p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
   </section>

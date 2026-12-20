@@ -24,14 +24,16 @@ const PT = {
   s1_note: '<strong>Recomendado: opção ①</strong> — selecione os <strong>dois</strong> arquivos <code>.iso</code> do seu MGSV de ' +
     'Xbox 360 de uma vez; o instalador acha o jogo no DVD2 e as DLCs no DVD1 sozinho, então você não precisa saber qual ' +
     'disco é qual. A opção ② é só para o <code>.iso</code> do DVD2.',
-  s2_h: 'Adicione as DLCs (opcional)',
+  s2_h: 'Adicione o DVD1 (obrigatório)',
   s2_pk: 'Escolher pacotes',
   s2_fd: 'Escolher uma pasta de pacotes',
-  s2_note: 'Preenchido <strong>automaticamente</strong> se você escolheu as duas imagens de disco no passo 1. Ou adicione à mão ' +
+  s2_note: '<strong>Obrigatório:</strong> sem estes pacotes o jogo pede o "disco 1". Preenchido <strong>automaticamente</strong> se você escolheu as duas imagens de disco no passo 1. Ou adicione à mão ' +
     'os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).',
   s3_h: 'Crie o pacote',
   s3_note: 'O programa do Switch e os shaders do jogo são baixados e juntados no zip com os arquivos do seu jogo — tudo fica ' +
-    'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.',
+    'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.<br><strong>Antes de começar:</strong> uns 15 GB livres ' +
+    'no disco onde vai salvar; use o Chrome ou o Edge num computador (não no celular, nem em janela anônima); deixe esta aba aberta ' +
+    'e na frente, e o computador na tomada, até aparecer "Finished" (10 a 40 minutos).',
   s4_h: 'Copie para o Switch',
   s4_ol: '<li>Se você tem uma versão antiga e vai fazer o pacote completo, apague antes a pasta ' +
     '<code>switch/<span data-game="package"></span>/game_root</code>: um arquivo desempacotado que sobrar lá é usado no lugar ' +

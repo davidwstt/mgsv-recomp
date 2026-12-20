@@ -122,8 +122,17 @@ function show(state, text, box = detected) {
 let needsUpdate = false;
 game.then((g) => { needsUpdate = !!g.update; updateCreate(); });
 
+// 2026-12-20 (GitHub issue 1, "insert disc 1"): the page made a package from DVD2 alone, and the game then asked for
+// disc 1. game.json "dlc_required": how many DVD1 install packages the zip needs (MGSV: 4); Create waits for them.
+let dlcRequired = 0;
+game.then((g) => { dlcRequired = g.dlc ? g.dlc_required || 0 : 0; updateCreate(); });
 function updateCreate() {
-  create.disabled = busy || !entries || (needsUpdate && !update);
+  const missingDvd1 = dlcRequired > 0 && dlc.length < dlcRequired;
+  create.disabled = busy || !entries || (needsUpdate && !update) || missingDvd1;
+  if (entries && missingDvd1 && !busy)
+    show('bad', `DVD1 is missing: add its ${dlcRequired} install packages in step 2 (or pick both disc images in step 1). ` +
+      `Without them the game asks for "disc 1". / Falta o DVD1: adicione os ${dlcRequired} pacotes no passo 2 ` +
+      `(ou escolha as duas imagens no passo 1).`, dlcDetected);
 }
 
 // list: [{ path (in the game), size, file, offset (in a disc image) }]
@@ -242,6 +251,7 @@ async function chooseDlc(list) {
   }
   show('good', `${kept.length} DLC package${kept.length === 1 ? '' : 's'} will go to switch/${g.package}/dlc/.`, dlcDetected);
   dlc = kept;
+  updateCreate();
 }
 
 // blur-nx (2026-11-18): the title update (game.json "update"), as the Xbox 360 package the player has (lib/stfs.js reads
@@ -392,27 +402,79 @@ async function downloadHelper() {
 const helper = downloadHelper();
 helper.catch(() => {});
 
+// 2026-12-20 (players: "it does not download right"): where the browser can write a file itself (Chrome and Edge on a
+// computer: showSaveFilePicker), the zip goes straight into the file the player picks, with no service-worker download
+// in between (that one stops when the browser puts the page or its worker to sleep). Other browsers: as before.
+async function pickZipFile(name) {
+  if (!window.showSaveFilePicker || window.matchMedia?.('(pointer: coarse)').matches) return null;
+  try {
+    const handle = await window.showSaveFilePicker({ suggestedName: name,
+      types: [{ description: 'Zip', accept: { 'application/zip': ['.zip'] } }] });
+    return await handle.createWritable();
+  } catch (error) {
+    if (error?.name === 'AbortError') return 'cancelled';
+    return null;  // not allowed here: the download as before
+  }
+}
+// The zip into the picked file: one chunk asked at a time, each written before the next is asked (memory stays small).
+function pumpToFile(port, file, failed) {
+  let chain = Promise.resolve();
+  let ended;
+  const closed = new Promise((resolve) => (ended = resolve));  // the file closed (or given up): its data is on the disk
+  port.onmessage = ({ data }) => {
+    chain = chain.then(async () => {
+      if (data.type === 'chunk') {
+        await file.write(new Uint8Array(data.buffer));
+        port.postMessage({ type: 'pull' });
+      } else if (data.type === 'end') {
+        await file.close();
+        ended();
+      } else if (data.type === 'error') {
+        await file.abort?.();
+        ended();
+      }
+    }).catch((error) => { failed(error); ended(); port.postMessage({ type: 'cancel' }); });
+  };
+  for (let i = 0; i < 4; i++) port.postMessage({ type: 'pull' });
+  return () => closed;
+}
+let wakeLock = null;
+async function stayAwake(on) {
+  try {
+    if (on && navigator.wakeLock) wakeLock = await navigator.wakeLock.request('screen');
+    else if (!on) { await wakeLock?.release(); wakeLock = null; }
+  } catch (error) { /* not offered here: the page's note asks to keep the computer awake */ }
+}
+
 create.addEventListener('click', async () => {
   if (!entries || busy || (needsUpdate && !update)) return;
-  let controller;
-  try {
-    controller = await helper;
-  } catch (error) {
-    log(`Error: ${error?.message || error}`, true);
-    return;
-  }
   const zipName = `${(await game).package}.zip`;
+  const file = await pickZipFile(zipName);  // (first: the file picker needs the click's user activation)
+  if (file === 'cancelled') return;
+  let controller = null;
+  if (!file) {
+    try {
+      controller = await helper;
+    } catch (error) {
+      log(`Error: ${error?.message || error}. Use Chrome or Edge on a computer, not a private window. / ` +
+          'Use o Chrome ou o Edge num computador, fora da janela anônima.', true);
+      return;
+    }
+  }
+  let written = null;
+  stayAwake(true);
   busy = true;
   create.disabled = true;
   bar.hidden = false;
   bar.value = 0;
   logBox.textContent = '';
   const channel = new MessageChannel();
-  const keepAlive = setInterval(() => controller.postMessage({ type: 'ping' }), 10000);
+  const keepAlive = setInterval(() => controller?.postMessage({ type: 'ping' }), 10000);
   const worker = new Worker('./worker.js', { type: 'module' });
   const finish = () => {
     clearInterval(keepAlive);
     worker.terminate();
+    stayAwake(false);
     busy = false;
     updateCreate();
   };
@@ -421,6 +483,10 @@ create.addEventListener('click', async () => {
       log(data.text);
     } else if (data.type === 'progress') {
       bar.value = data.fraction;
+    } else if (data.type === 'start' && file) {
+      written = pumpToFile(channel.port2, file, (error) =>
+        log(`Error writing the zip: ${error?.message || error}. Is the drive full? / O disco está cheio?`, true));
+      log(`Writing ${zipName}, about ${formatSize(data.estimate)}. Keep this page open until it says Finished.`);
     } else if (data.type === 'start') {
       const id = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
       const ack = new MessageChannel();
@@ -435,6 +501,7 @@ create.addEventListener('click', async () => {
       document.body.appendChild(downloadFrame);
       log(`Download started: ${zipName}, about ${formatSize(data.estimate)}. Keep this page open until it finishes.`);
     } else if (data.type === 'done') {
+      if (written) await written();  // the last chunks reach the file first
       bar.value = 1;
       log(`Finished in ${data.seconds} s: ${zipName} is ${formatSize(data.size)}.`);
       finish();
