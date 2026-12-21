@@ -17,18 +17,19 @@ const PT = {
     '<li><strong>Mantenha</strong> a pasta <code>switch/mgsv-nx/game_root</code>: os arquivos do jogo não mudam.</li>' +
     '<li>As configurações gráficas voltam ao padrão (Equilibrado): ajuste de novo no menu Gráficos do jogo.</li>',
   already_first: 'Primeira vez? Pule este quadro e siga os passos abaixo.',
-  s1_h: 'Escolha o seu jogo',
-  s1_pick: '<strong>Escolha só UMA das duas opções abaixo</strong> — são dois jeitos de dar o mesmo jogo, não dois passos.',
-  s1_both: '① Escolher as duas imagens de disco (DVD1 + DVD2) — mais fácil',
-  s1_one: '② Só uma imagem de disco (DVD2)',
-  s1_note: '<strong>Recomendado: opção ①</strong> — selecione os <strong>dois</strong> arquivos <code>.iso</code> do seu MGSV de ' +
-    'Xbox 360 de uma vez; o instalador acha o jogo no DVD2 e os dados de instalação no DVD1 sozinho, então você não precisa saber qual ' +
-    'disco é qual. A opção ② é só para o <code>.iso</code> do DVD2.',
-  s2_h: 'Adicione o DVD1 (obrigatório)',
+  s1_h: 'Escolha os seus dois discos (DVD1 + DVD2)',
+  s1_both: 'Escolher as duas imagens de disco (DVD1 + DVD2)',
+  s1_note: '<strong>Os dois discos são obrigatórios.</strong> Na janela que abrir, selecione <strong>os dois</strong> arquivos ' +
+    '<code>.iso</code> do seu MGSV de Xbox 360 juntos (clique em um, segure <strong>Ctrl</strong>, clique no outro) e aperte Abrir. ' +
+    'O instalador descobre sozinho qual disco é qual.',
+  adv_sum: 'Avançado: já extraiu os discos? (quase ninguém precisa disto)',
+  adv_iso: 'Só o DVD2, como <code>.iso</code>:',
+  s1_one: 'Escolher a imagem do DVD2',
+  s2_h: 'E os 4 pacotes de instalação do DVD1 (obrigatórios neste jeito):',
   s2_pk: 'Escolher pacotes',
   s2_fd: 'Escolher uma pasta de pacotes',
-  s2_note: '<strong>Obrigatório:</strong> sem estes pacotes o jogo pede o "disco 1". Preenchido <strong>automaticamente</strong> se você escolheu as duas imagens de disco no passo 1. Ou adicione à mão ' +
-    'os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).<br><strong>São os 4 pacotes do DVD1 do ' +
+  s2_note: 'Sem estes pacotes o jogo pede o "disco 1". Não precisa se você escolheu as duas imagens de disco acima. ' +
+    'Os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).<br><strong>São os 4 pacotes do DVD1 do ' +
     'próprio Phantom Pain, não uma DLC.</strong> Não coloque o Metal Gear Solid V: Ground Zeroes nem outro jogo aqui: ele tem instalador próprio.',
   s3_h: 'Crie o pacote',
   s3_note: 'O programa do Switch e os shaders do jogo são baixados e juntados no zip com os arquivos do seu jogo — tudo fica ' +

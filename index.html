@@ -99,6 +99,8 @@
     code { overflow-wrap: anywhere; background: rgba(0, 0, 0, .5); border: 1px solid var(--line); padding: 1px 6px;
       border-radius: 6px; font-size: .88em; color: #ffd38a; }
     .note { color: var(--muted); font-size: .93rem; margin: 10px 0 0; }
+    details.advanced { margin-top: 16px; border-top: 1px solid rgba(255, 255, 255, .08); padding-top: 10px; }
+    details.advanced summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
     footer { text-align: center; color: var(--muted); font-size: .85rem; padding-top: 8px; border-top: 1px solid var(--line); }
     footer p { margin: 6px 0; }
     .hits { position: fixed; right: 14px; bottom: 14px; z-index: 5; display: block; line-height: 0; border-radius: 6px;
@@ -139,15 +141,28 @@
     <p class="note" data-i18n="already_first">First time? Skip this box and follow the steps below.</p>
   </section>
   <section>
-    <h2><span class="n">1</span><span data-i18n="s1_h">Choose your game</span></h2>
-    <p class="note" data-i18n="s1_pick" style="margin-top:0"><strong>Pick just ONE of the two options below</strong> — two ways to give the same game, not two steps.</p>
-    <label class="button" for="discs" data-i18n="s1_both">① Choose both disc images (DVD1 + DVD2) — easiest</label>
-    <label class="button" for="iso" data-i18n="s1_one">② Just one disc image (DVD2)</label>
+    <h2><span class="n">1</span><span data-i18n="s1_h">Choose your two discs (DVD1 + DVD2)</span></h2>
+    <label class="button" for="discs" data-i18n="s1_both">Choose the two disc images (DVD1 + DVD2)</label>
     <input id="discs" type="file" accept=".iso,.ISO" multiple>
-    <input id="iso" type="file" accept=".iso">
-    <p class="note" data-i18n="s1_note"><strong>Recommended: option ①</strong> — select <strong>both</strong> your MGSV Xbox 360 <code>.iso</code> files at once; the installer finds the game on DVD2 and the install data on DVD1 for you, so you don't need to know which disc is which. Option ② is for just the DVD2 <code>.iso</code>. <span data-text="game"></span></p>
+    <p class="note" data-i18n="s1_note"><strong>Both discs are required.</strong> In the window that opens, select <strong>the two</strong> <code>.iso</code> files of your MGSV for Xbox 360 together (click one, hold <strong>Ctrl</strong>, click the other) and press Open. The installer finds out which disc is which by itself. <span data-text="game"></span></p>
     <div class="chosen" id="chosen">Nothing chosen yet.</div>
     <div class="detected" id="detected" hidden></div>
+    <div class="detected" id="dlc-detected" hidden></div>
+    <details class="advanced">
+      <summary data-i18n="adv_sum">Advanced: discs already extracted? (most people do not need this)</summary>
+      <p class="note" data-i18n="adv_iso">DVD2 alone, as an <code>.iso</code>:</p>
+      <label class="button" for="iso" data-i18n="s1_one">Choose the DVD2 image</label>
+      <input id="iso" type="file" accept=".iso">
+      <div id="dlc-step">
+    <p class="note" data-i18n="s2_h">And the 4 install packages of DVD1 (required with this way):</p>
+    <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
+    <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
+    <input id="dlc" type="file" multiple>
+    <input id="dlc-folder" type="file" webkitdirectory>
+    <p class="note" data-i18n="s2_note">Without these the game asks for "disc 1". Not needed if you chose the two disc images above. The 4 install packages from DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span><br><strong>These are the 4 install packages of The Phantom Pain's own DVD1, not a DLC.</strong> Do not add Metal Gear Solid V: Ground Zeroes or any other game here: it has its own installer.</p>
+    <div class="chosen" id="dlc-chosen">None.</div>
+      </div>
+    </details>
   </section>
   <!-- blur-nx-installer (2026-11-18): the title update, for a port recompiled from one (game.json "update") -->
   <section id="update-step" hidden>
@@ -160,18 +175,8 @@
     <div class="chosen" id="update-chosen">Nothing chosen yet.</div>
     <div class="detected" id="update-detected" hidden></div>
   </section>
-  <section id="dlc-step">
-    <h2><span class="n">2</span><span data-i18n="s2_h">Add DVD1 (required)</span></h2>
-    <label class="button" for="dlc" data-i18n="s2_pk">Choose packages</label>
-    <label class="button" for="dlc-folder" data-i18n="s2_fd">Choose a folder of packages</label>
-    <input id="dlc" type="file" multiple>
-    <input id="dlc-folder" type="file" webkitdirectory>
-    <p class="note" data-i18n="s2_note"><strong>Required:</strong> without these the game asks for "disc 1". Filled in <strong>automatically</strong> if you picked both disc images in step 1. Or add the 4 install packages from DVD1 by hand (<code>content/0000000000000000/4B4E085E/00000002/</code>). <span data-text="dlc"></span><br><strong>These are the 4 install packages of The Phantom Pain's own DVD1, not a DLC.</strong> Do not add Metal Gear Solid V: Ground Zeroes or any other game here: it has its own installer.</p>
-    <div class="chosen" id="dlc-chosen">None.</div>
-    <div class="detected" id="dlc-detected" hidden></div>
-  </section>
   <section>
-    <h2><span class="n">3</span><span data-i18n="s3_h">Create the package</span></h2>
+    <h2><span class="n">2</span><span data-i18n="s3_h">Create the package</span></h2>
     <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
       <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
         Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
@@ -203,7 +208,7 @@
     <div id="log" role="log" aria-live="polite"></div>
   </section>
   <section>
-    <h2><span class="n">4</span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
+    <h2><span class="n">3</span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
     <ol data-i18n="s4_ol">
       <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
         first: an unpacked archive left there is used instead of the packed one.</li>

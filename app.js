@@ -130,9 +130,9 @@ function updateCreate() {
   const missingDvd1 = dlcRequired > 0 && dlc.length < dlcRequired;
   create.disabled = busy || !entries || (needsUpdate && !update) || missingDvd1;
   if (entries && missingDvd1 && !busy)
-    show('bad', `DVD1 is missing: add its ${dlcRequired} install packages in step 2 (or pick both disc images in step 1). ` +
-      `Without them the game asks for "disc 1". / Falta o DVD1: adicione os ${dlcRequired} pacotes no passo 2 ` +
-      `(ou escolha as duas imagens no passo 1).`, dlcDetected);
+    show('bad', `DVD1 is missing: choose the two disc images together (DVD1 + DVD2) in step 1. ` +
+      `Without DVD1 the game asks for "disc 1". / Falta o DVD1: no passo 1, escolha as duas imagens de disco juntas ` +
+      `(DVD1 + DVD2), segurando Ctrl.`, dlcDetected);
 }
 
 // list: [{ path (in the game), size, file, offset (in a disc image) }]
