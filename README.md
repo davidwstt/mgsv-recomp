@@ -28,6 +28,11 @@
 > [!IMPORTANT]
 > **You need your own legal copy of the game** (the two Xbox 360 discs). No game discs, assets or data files are hosted here: the installer builds the package **in your browser**, from your files, and nothing from your game is uploaded anywhere.
 
+## 🩹 v0.2.1 (2026-12-20)
+
+- Fixes the crash while loading after a mission (thanks to everyone who sent logs).
+- Already on v0.2? Open the installer and use the section **"Already installed an older version? Just update"** (no discs needed).
+
 ## 🆕 What's new in v0.2
 
 | | |
@@ -147,6 +152,11 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 
 > [!IMPORTANT]
 > **Você precisa ter a sua própria cópia legal do jogo** (os dois discos de Xbox 360). Nenhum disco, arquivo ou dado do jogo fica aqui: o instalador monta o pacote **no seu navegador**, a partir dos seus arquivos, e nada do seu jogo é enviado para lugar nenhum.
+
+### 🩹 v0.2.1 (2026-12-20)
+
+- Corrige o travamento no carregamento depois de uma missão (obrigado a todos que mandaram logs).
+- Já tem a v0.2? Abra o instalador e use a parte **"Já instalou uma versão antiga? É só atualizar"** (não precisa dos discos).
 
 ### 🆕 Novidades da v0.2
 
