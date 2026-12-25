@@ -8,7 +8,7 @@
 
 *A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
 
-[![Version](https://img.shields.io/badge/version-0.3-c8102e?style=for-the-badge)](#-whats-new-in-v03)
+[![Version](https://img.shields.io/badge/version-0.3.1-c8102e?style=for-the-badge)](#-whats-new-in-v03)
 [![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-e60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
 [![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-known-issues)
 [![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
@@ -27,6 +27,11 @@
 
 > [!IMPORTANT]
 > **You need your own legal copy of the game** (the two Xbox 360 discs). No game discs, assets or data files are hosted here: the installer builds the package **in your browser**, from your files, and nothing from your game is uploaded anywhere.
+
+## 🚙 v0.3.1 (2026-12-25)
+
+- Fix for the **invisible vehicles**, and for a crash when a vehicle is delivered. Thanks to **ertg181** for the detailed report ([issue 13](../../issues/13)). Still invisible for you? Please send your log.
+- Already installed? Use **"Already installed an older version? Just update"** on the installer page (no discs needed).
 
 ## 🆕 What's new in v0.3
 
@@ -93,7 +98,6 @@ No discs needed. On the **[installer](https://davidwstt.github.io/mgsv-recomp/)*
 ## ⚠️ Known issues
 
 - Generated frames can look slightly bent or doubled in fast turns. Turn them off in Graphics → *Frame generation*.
-- Some vehicles can be invisible, such as the ones called in by helicopter ([issue 13](../../issues/13)).
 - On the TV (1080p output) it was not measured yet: if it is slow, choose 720p in Graphics.
 - The frame rate still drops a little in bases with a lot on screen.
 - Some rocks seen far away through the binoculars can look blotchy.
@@ -177,6 +181,11 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 > [!IMPORTANT]
 > **Você precisa ter a sua própria cópia legal do jogo** (os dois discos de Xbox 360). Nenhum disco, arquivo ou dado do jogo fica aqui: o instalador monta o pacote **no seu navegador**, a partir dos seus arquivos, e nada do seu jogo é enviado para lugar nenhum.
 
+### 🚙 v0.3.1 (2026-12-25)
+
+- Conserto dos **veículos invisíveis** e de uma queda na entrega de veículo. Obrigado a **ertg181** pelo relato detalhado ([issue 13](../../issues/13)). Ainda está invisível para você? Mande o log.
+- Já tem o jogo instalado? Use **"Já instalou uma versão antiga? É só atualizar"** na página do instalador (não precisa dos discos).
+
 ### 🆕 Novidades da v0.3
 
 | | |
@@ -242,7 +251,6 @@ Não precisa dos discos. No **[instalador](https://davidwstt.github.io/mgsv-reco
 ### ⚠️ Problemas conhecidos
 
 - Os quadros gerados podem aparecer levemente tortos ou dobrados em giros rápidos. Dá para desligar em Gráficos → *Gerar quadros*.
-- Alguns veículos podem ficar invisíveis, como os que chegam de helicóptero ([issue 13](../../issues/13)).
 - Na TV (saída em 1080p) ainda não foi medido: se ficar lento, escolha 720p em Gráficos.
 - O fps ainda cai um pouco nas bases com muita coisa na tela.
 - Algumas rochas vistas de longe pelo binóculo podem aparecer com manchas.

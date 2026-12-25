@@ -1,5 +1,5 @@
 {
- "version": "0.3",
+ "version": "0.3.1",
  "builds": [
   {
    "edition": "Xbox 360 disc (DVD2)",
@@ -9,7 +9,7 @@
     "mgsv-nx.nro.part01",
     "mgsv-nx.nro.part02"
    ],
-   "nro_sha256": "75632b7420e09cd09881cf99c6291c6af72467e088b793ef26dc24b696418d13",
+   "nro_sha256": "25e5ea116f36732879f8596bd82c00fe00e5bf18b7e653c1859320a9bbfd0b99",
    "files": [
     {
      "path": "deko3d_glsl.bin",
