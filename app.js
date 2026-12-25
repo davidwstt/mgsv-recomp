@@ -7,6 +7,7 @@
 import { listXiso } from './lib/xiso.js';
 import { checkGameFiles, describeProblems, optionalPaths } from './lib/game_check.js';
 import { checkUpdate, updateFromPackage } from './lib/update.js';
+import { prepareLsfg } from './lib/lsfg.js';  // LSFG's shaders, from the player's own Lossless.dll
 
 const $ = (id) => document.getElementById(id);
 const folderInput = $('folder'), isoInput = $('iso'), chosen = $('chosen'), detected = $('detected');
@@ -22,6 +23,8 @@ let entries = null;
 let dlc = [];  // [{ path (under dlc/), size, file }]
 let update = null;  // blur-nx (2026-11-18): the title update when game.json names one: [{ path (in the update), size, file }]
 let busy = false;
+let lsfgFiles = null;  // LSFG's shader cache made here: [{ path, data }] or null; lsfgBusy while it is being made
+let lsfgBusy = false;
 let downloadFrame = null;
 
 // the texts of game.json (trusted: the port's own file, as the page's HTML is)
@@ -31,6 +34,7 @@ game.then((g) => {
   for (const el of document.querySelectorAll('[data-text]')) el.innerHTML = g.texts?.[el.dataset.text] || '';
   if ($('dlc-step')) $('dlc-step').hidden = !g.dlc;  // a port's page may leave the DLC step out (blur-nx-installer)
   $('update-step').hidden = !g.update;
+  $('lsfg-step').hidden = !g.lsfg;
   for (const el of document.querySelectorAll('[data-update]')) el.textContent = g.update?.[el.dataset.update] || '';
   // the steps' numbers, over the ones this game shows
   let n = 0;
@@ -128,7 +132,7 @@ let dlcRequired = 0;
 game.then((g) => { dlcRequired = g.dlc ? g.dlc_required || 0 : 0; updateCreate(); });
 function updateCreate() {
   const missingDvd1 = dlcRequired > 0 && dlc.length < dlcRequired;
-  create.disabled = busy || !entries || (needsUpdate && !update) || missingDvd1;
+  create.disabled = busy || lsfgBusy || !entries || (needsUpdate && !update) || missingDvd1;
   if (entries && missingDvd1 && !busy)
     show('bad', `DVD1 is missing: choose the two disc images together (DVD1 + DVD2) in step 1. ` +
       `Without DVD1 the game asks for "disc 1". / Falta o DVD1: no passo 1, escolha as duas imagens de disco juntas ` +
@@ -388,6 +392,47 @@ isoInput.addEventListener('change', async (event) => {
   }
 });
 
+// The player's Lossless.dll, made into LSFG's shader cache here (lib/lsfg.js); the cache goes into the zip, the DLL nowhere.
+const lsfgState = $('lsfg-state'), lsfgRemove = $('lsfg-remove');
+function showLsfg(state, text) {
+  window.lsfgFiles = lsfgFiles;  // update_only.js puts them in the update's zip too
+  if ($('update-only')) $('update-only').disabled = lsfgBusy;
+  lsfgState.className = `chosen ${state}`;
+  lsfgState.textContent = text;
+  lsfgRemove.hidden = !lsfgFiles;
+}
+$('dll').addEventListener('change', async (event) => {
+  const [file] = event.target.files;
+  event.target.value = '';
+  if (!file || lsfgBusy) return;
+  lsfgFiles = null;
+  lsfgBusy = true;
+  updateCreate();
+  const began = performance.now();
+  showLsfg('', 'Making the Performance shaders...');
+  try {
+    const files = await prepareLsfg(file, (mode) =>
+      showLsfg('', `Making the ${mode === 'performance' ? 'Performance' : 'Quality'} shaders...`));
+    lsfgFiles = files;
+    const bytes = files.reduce((n, f) => n + f.data.length, 0);
+    showLsfg('good', `Added: ${files.length} shaders, ${(bytes / 1024).toFixed(0)} KB, made in ` +
+             `${Math.round((performance.now() - began) / 1000)} s. Keep the config folder of the zip when you copy it. / ` +
+             `Pronto: copie também a pasta config do zip.`);
+  } catch (error) {
+    const known = { notDll: `${file.name} is not a Windows DLL: choose Lossless.dll itself.`,
+                    missing: 'The shader maker (wasm/lsfgprep-bundle.js) could not be loaded.' };
+    showLsfg('bad', known[error.message] || `Could not make the shaders from ${file.name}: ${error.message}`);
+  } finally {
+    lsfgBusy = false;
+    if ($('update-only')) $('update-only').disabled = false;
+    updateCreate();
+  }
+});
+lsfgRemove.addEventListener('click', () => {
+  lsfgFiles = null;
+  showLsfg('', 'Not added. The game works without it.');
+});
+
 // The zip is served by sw.js as a normal browser download, streamed while it is being made.
 async function downloadHelper() {
   if (!('serviceWorker' in navigator)) throw new Error('this browser cannot stream a download (no service workers)');
@@ -521,7 +566,7 @@ create.addEventListener('click', async () => {
   const options = { movies: !!$('movies')?.checked, audio: !!$('audio')?.checked,
                     leave_out: $('leave-out') ? $('leave-out').checked : true,
                     coverage: document.querySelector('input[name="coverage"]:checked')?.value };
-  worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, port: channel.port1 },
+  worker.postMessage({ entries, dlc, update: update || [], compile: compileBox.checked, options, lsfg: lsfgFiles || [], port: channel.port1 },
                      [channel.port1]);
 });
 

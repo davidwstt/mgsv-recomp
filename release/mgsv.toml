@@ -1,8 +1,3 @@
-# Metal Gear Solid V: The Phantom Pain on the Switch (mgsv-nx): ReXGlue, Renut's renderer on deko3d
-# (masterspike52, reuse permitted), the ultimate base and the ports whose fixes it carries (renut-nx, sa2-nx,
-# NetherSX2_nx, battd_nx, bejeweled3-nx and the zuma ports among them). GPL-3.0.
-# renut.toml: the shipped settings, logging on for a test run. Copy it over mgsv.toml next to the NRO.
-
 # Metal Gear Solid V: The Phantom Pain for the Switch: your options. Every other setting is built into the NRO
 # (app/mgsv_switch_defaults.toml). Delete this file and the game writes it again at the next start.
 
@@ -29,16 +24,16 @@ input_joycon_sideways = false
 # With it, a single Joy-Con's stick is turned for the sideways grip.
 input_joycon_sideways_stick = false
 
-# The game's camera motion blur: true (as on the Xbox 360) or false (off, the default here: sharper when turning, and
-# five fewer full-screen GPU passes).
-mgsv_motion_blur = false
+# The game's camera motion blur: true (as on the Xbox 360, the default) or false (sharper when turning, and five fewer
+# full-screen GPU passes).
+mgsv_motion_blur = true
 
 # Percent of each tuft's leaves drawn: 100 = all, as on the Xbox 360. Less (30, say) saves GPU work, but a shrub is
 # then two flat leaves, which vanish when seen from their side: they seem to blink as the camera turns.
-mgsv_grass_keep_percent = 100
+mgsv_grass_keep_percent = 50
 # How far the vegetation goes, in metres from the camera: full up to half of it, then thinner; each plant rises from the
 # ground as you come near. Binoculars see farther. 0 = the game's own.
-mgsv_grass_distance_m = 60
+mgsv_grass_distance_m = 15
 # Plants that the game itself draws this far or farther, in metres, keep that distance: bushes to 350 m and the flat
 # trees to 500 m, which the 3D trees replace at 70 m. 400 = only the flat trees (lighter); 100000 = none of them.
 mgsv_grass_far_m = 50
@@ -52,43 +47,57 @@ mgsv_grass_reach_percent = 200
 
 # The 3D image's height (2026-12-14, the user: 540 + FSR in handheld mode, 720 on the TV): the HUD and the text stay at the
 # display's own resolution and FSR 1 scales the image to it. 720 = no scaling. Also in the game menu.
-banjo_renut_render_height_handheld = 540
-banjo_renut_render_height_docked = 720
+banjo_renut_render_height_handheld = 720
+banjo_renut_render_height_docked = 900
 # The picture sent to the TV: 720 (the console scales it; lighter) or 1080.
-banjo_renut_display_height_docked = 720
+banjo_renut_display_height_docked = 1080
 banjo_renut_upscale_filter = 2
 
-# More of the picture's options, all in the game menu's Graphics tab (2026-12-14).
+# More of the picture's options, all in the game menu's Graphics tab. 2026-12-25: this file's picture is the menu's
+# Recommended preset: the user's own settings, played on the console in handheld mode.
 # The frames per second in the top left corner.
 banjo_show_fps = false
 # The low grass; false: none (bushes and trees stay).
 mgsv_grass = true
 # How far bushes and the flat trees of the horizon are drawn, in metres. 0 = the game's own (500 m); bushes: -1 = none.
-mgsv_bush_distance_m = 150
-mgsv_tree_distance_m = 0
+mgsv_bush_distance_m = 60
+mgsv_tree_distance_m = 100
 # [With sys-clk or Horizon OC] The clocks by need: 0 = off, 1 = up to 1428 / 614 / 1600 MHz, 2 = up to 1785 / 768 / 1600.
-mgsv_auto_clock = 2
+mgsv_auto_clock = 0
 # Objects of this many indices or fewer cast no shadow: 0 = all cast one, 600 = fewer shadows, 1000000 = none at all.
-banjo_renut_shadow_cull_indices = 192
+banjo_renut_shadow_cull_indices = 0
 # How far the sun and the moon cast shadows, in percent of the game's own distance: 100 = the game's own; 0 = none, and
 # the game does not work them out (lighter on the processor than the line above at 1000000).
 mgsv_sun_shadow_percent = 100
 # How far small things (a box under 8 m: rocks, crates) are drawn, in percent of the game's own distance: 100 = the game's
 # own; 40 = the Performance preset. Houses, villages and big rocks keep theirs (the binoculars).
-mgsv_small_object_percent = 100
+mgsv_small_object_percent = 40
+# The blended effects: 2 = the game's own; 1 = without the haze and glow around lamps; 0 = without the rain too (the
+# Performance preset). Smoke, mist and lens flares always stay.
+mgsv_effects = 2
+# Fewer triangles on rocks, buildings and objects: 0 = the game's own, 2, 4, 12 = far fewer (the default).
+mgsv_polygon_reduce = 12
+# Textures: 0 = the game's own, 1 = only the big ones at half size, 2 = all at half size.
+mgsv_texture_reduce = 0
+
+# Frame generation (LSFG): 4 = the game runs free and the screen is filled up to an even 30; 0 = off. It needs the files made
+# from your own Lossless Scaling in config/lsfg on the SD card; without them only the real frames are shown.
+renut_lsfg_mode = 4
+renut_lsfg_flow = 4
+renut_lsfg_max_height = 540
+
+# The fourth core for the game's job workers as well (console run 35: works, the sound the same).
+banjo_system_core = 2
+switch_thread_cores = "Main XThread=0x7,AK::=0x7,XMA Decoder=0x7,main (UI)=0x7"
 
 # Port 404: exact event wakes for SignalObjectAndWait / PulseEvent. Console run 7 (2026-12-09) froze in a load with
 # the job threads parked in NtSignalAndWaitForSingleObjectEx (sub_83C22EB0) and the main thread yield-spinning
 # (sub_83C20E00): a lost wake, the case this key fixes.
 thread_event_pulse_exact = true
 
-# A test run: the log next to the NRO (mgsv.log) and Renut's 10 s report lines.
+# The logs, in the logs folder next to the NRO: please send them with a report.
 log_level = "info"
 log_file_writer = true
-
-# O quarto nucleo para os trabalhadores do jogo (console_run35: funcionou, som igual).
-banjo_system_core = 2
-switch_thread_cores = "Main XThread=0x7,AK::=0x7,XMA Decoder=0x7,main (UI)=0x7"
 
 [input_p1]
 a = ""

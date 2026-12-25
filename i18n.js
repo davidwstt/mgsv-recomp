@@ -11,11 +11,12 @@ const PT = {
     'text-decoration:none">▶ Davidwstt</a> no YouTube — se inscreva e ative o 🔔',
   already_h: 'Já instalou uma versão antiga? É só atualizar',
   already_p: 'Se você já criou um pacote com este instalador, <strong>não</strong> precisa dos discos de novo. Baixe só os ' +
-    'arquivos novos (programa, shaders e configuração, uns 230 MB):',
+    'arquivos novos (programa, shaders e configuração, uns 220 MB):',
   already_btn: 'Baixar a atualização (mgsv-nx-update.zip)',
   already_ol: '<li>Extraia o zip na <strong>raiz do cartão SD</strong> e aceite <strong>substituir</strong> os arquivos.</li>' +
     '<li><strong>Mantenha</strong> a pasta <code>switch/mgsv-nx/game_root</code>: os arquivos do jogo não mudam.</li>' +
-    '<li>As configurações gráficas voltam ao padrão (Equilibrado): ajuste de novo no menu Gráficos do jogo.</li>',
+    '<li>As configurações gráficas voltam ao padrão novo (Recomendado): ajuste de novo no menu Gráficos do jogo.</li>' +
+    '<li>Quer a imagem mais lisa também? Faça antes o <a href="#lsfg-step">passo 2</a> e depois clique no botão acima.</li>',
   already_first: 'Primeira vez? Pule este quadro e siga os passos abaixo.',
   s1_h: 'Escolha os seus dois discos (DVD1 + DVD2)',
   s1_both: 'Escolher as duas imagens de disco (DVD1 + DVD2)',
@@ -31,6 +32,16 @@ const PT = {
   s2_note: 'Sem estes pacotes o jogo pede o "disco 1". Não precisa se você escolheu as duas imagens de disco acima. ' +
     'Os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).<br><strong>São os 4 pacotes do DVD1 do ' +
     'próprio Phantom Pain, não uma DLC.</strong> Não coloque o Metal Gear Solid V: Ground Zeroes nem outro jogo aqui: ele tem instalador próprio.',
+  lsfg_h: 'Imagem mais lisa (opcional)',
+  lsfg_p: 'O jogo pode completar os buracos com quadros gerados, e a tela fica mais perto dos 30. Para isso você precisa da ' +
+    '<strong>sua própria cópia do Lossless Scaling</strong> (um programa pago da Steam). Não tem? Pule este passo: o jogo ' +
+    'funciona igual, só com os quadros reais.',
+  lsfg_ol: '<li>Na Steam, clique com o botão direito no <strong>Lossless Scaling</strong> → Propriedades → Betas e escolha ' +
+    '<strong>lsfg-vk</strong>. Espere baixar.</li>' +
+    '<li>Botão direito de novo → Gerenciar → Explorar arquivos locais. O arquivo <code>Lossless.dll</code> está lá.</li>' +
+    '<li>Escolha esse arquivo aqui. Ele fica no seu computador e não entra no zip.</li>',
+  lsfg_btn: 'Escolher o Lossless.dll',
+  lsfg_rm: 'Tirar',
   s3_h: 'Crie o pacote',
   s3_note: 'O programa do Switch e os shaders do jogo são baixados e juntados no zip com os arquivos do seu jogo — tudo fica ' +
     'neste navegador, nada é enviado. O zip vai sendo baixado enquanto é montado.<br><strong>Antes de começar:</strong> uns 15 GB livres ' +
@@ -46,6 +57,12 @@ const PT = {
     'abra o jogo pela tela inicial.</li>' +
     '<li>Abra com a <strong>RAM cheia</strong>: use o Title Takeover (segure <strong>R</strong> ao abrir qualquer jogo e inicie ' +
     'o MGSV pelo menu Homebrew) ou um forwarder — o modo applet não tem memória suficiente.</li>',
+  menu_h: 'Abra o menu dentro do jogo (gráficos / debug)',
+  menu_p: 'Com o jogo aberto, aperte <strong>estes seis botões ao mesmo tempo</strong> e solte:',
+  menu_ol: '<li><code>L</code> e <code>R</code> trocam de aba. As opções de imagem ficam em <strong>Gráficos</strong>.</li>' +
+    '<li>Para cima e para baixo escolhem a linha. Esquerda e direita mudam a opção.</li>' +
+    '<li><code>+</code> fecha o menu e salva.</li>',
+  menu_tip: 'Não abriu? Segure <code>L</code> e <code>R</code> primeiro e depois aperte os outros quatro com o polegar deitado em cima deles.',
   help_h: '❓ Problemas? / Erros comuns',
   help_p: '<strong>Versão que funciona:</strong> a cópia <strong>Region Free (RF)</strong> — o <code>Default.xex</code> precisa ' +
     'ter o SHA-256 <code>8cc81ac9…0b41ee</code> (36.884.480 bytes). Se o seu for diferente, é outra versão/dump e ainda não ' +
@@ -76,8 +93,9 @@ async function setLang(lang) {
   const g = await game;
   for (const el of document.querySelectorAll('[data-game]')) if (g[el.dataset.game]) el.textContent = g[el.dataset.game];
   // the texts app.js writes, only while they are still the first ones (a choice made stays as app.js wrote it)
-  const pairs = [['Nothing chosen yet.', 'Nada escolhido ainda.'], ['None.', 'Nenhum.']];
-  for (const id of ['chosen', 'dlc-chosen', 'update-chosen']) {
+  const pairs = [['Nothing chosen yet.', 'Nada escolhido ainda.'], ['None.', 'Nenhum.'],
+    ['Not added. The game works without it.', 'Não adicionado. O jogo funciona sem ele.']];
+  for (const id of ['chosen', 'dlc-chosen', 'update-chosen', 'lsfg-state']) {
     const el = document.getElementById(id);
     for (const [en, pt] of pairs) {
       if (el && (el.textContent === en || el.textContent === pt)) el.textContent = lang === 'pt' ? pt : en;

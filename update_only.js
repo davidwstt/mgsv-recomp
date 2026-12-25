@@ -42,6 +42,9 @@ button?.addEventListener('click', async () => {
       status.textContent = `Downloading ${f.path}...`;
       files.push([`${root}/${f.path}`, await fetchChecked(f.source, f.sha256, f.path)]);
     }
+    for (const f of window.lsfgFiles || []) {  // frame generation's files, when the player made them on this page
+      files.push([`config/lsfg/Cache/Deko3D/${f.path.slice('lsfg/Cache/'.length)}`, f.data]);
+    }
     status.textContent = 'Making the zip...';
     const chunks = [];
     const zip = new ZipWriter({ write: async (b) => { chunks.push(b.slice()); }, close: async () => {} });

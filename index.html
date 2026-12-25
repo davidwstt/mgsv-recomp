@@ -130,13 +130,14 @@
   <section id="already">
     <h2 data-i18n="already_h">Already installed an older version? Just update</h2>
     <p class="note" data-i18n="already_p" style="margin-top:0;color:inherit">If you already made a package with this installer, you do <strong>not</strong>
-      need your discs again. Download only the new files (program, shaders and settings, about 240 MB):</p>
+      need your discs again. Download only the new files (program, shaders and settings, about 220 MB):</p>
     <button class="button" id="update-only" type="button" data-i18n="already_btn">Download the update (mgsv-nx-update.zip)</button>
     <div class="chosen" id="update-only-status"></div>
     <ol class="note" data-i18n="already_ol">
       <li>Extract the zip to the <strong>root of the SD card</strong> and say yes to <strong>replace</strong> the files.</li>
       <li><strong>Keep</strong> your <code>switch/mgsv-nx/game_root</code> folder: the game files do not change.</li>
-      <li>Your graphics settings go back to the defaults (Balanced): change them again in the in-game Graphics menu.</li>
+      <li>Your graphics settings go back to the new default (Recommended): change them again in the in-game Graphics menu.</li>
+      <li>Want the smoother picture too? Do <a href="#lsfg-step">step 2</a> first, then click the button above.</li>
     </ol>
     <p class="note" data-i18n="already_first">First time? Skip this box and follow the steps below.</p>
   </section>
@@ -175,8 +176,24 @@
     <div class="chosen" id="update-chosen">Nothing chosen yet.</div>
     <div class="detected" id="update-detected" hidden></div>
   </section>
+  <!-- frame generation's shaders, made here from the player's own Lossless.dll (lib/lsfg.js); game.json "lsfg" -->
+  <section id="lsfg-step" hidden>
+    <h2><span class="n">2</span><span data-i18n="lsfg_h">Smoother picture (optional)</span></h2>
+    <p data-i18n="lsfg_p">The game can fill the gaps with generated frames, so the screen stays closer to 30. This needs
+      <strong>your own copy of Lossless Scaling</strong> (a paid program on Steam). Without it, skip this step: the game works the same,
+      with only its real frames.</p>
+    <ol class="note" data-i18n="lsfg_ol">
+      <li>In Steam, right-click <strong>Lossless Scaling</strong> → Properties → Betas and choose <strong>lsfg-vk</strong>. Wait for the download.</li>
+      <li>Right-click it again → Manage → Browse local files. The file <code>Lossless.dll</code> is there.</li>
+      <li>Choose that file here. It stays on your computer and does not go into the zip.</li>
+    </ol>
+    <label class="button" for="dll" data-i18n="lsfg_btn">Choose Lossless.dll</label>
+    <input id="dll" type="file" accept=".dll">
+    <button id="lsfg-remove" class="button" type="button" data-i18n="lsfg_rm" hidden>Leave it out</button>
+    <div class="chosen" id="lsfg-state">Not added. The game works without it.</div>
+  </section>
   <section>
-    <h2><span class="n">2</span><span data-i18n="s3_h">Create the package</span></h2>
+    <h2><span class="n">3</span><span data-i18n="s3_h">Create the package</span></h2>
     <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
       <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
         Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
@@ -208,7 +225,7 @@
     <div id="log" role="log" aria-live="polite"></div>
   </section>
   <section>
-    <h2><span class="n">3</span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
+    <h2><span class="n">4</span><span data-i18n="s4_h">Copy it to the Switch</span></h2>
     <ol data-i18n="s4_ol">
       <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
         first: an unpacked archive left there is used instead of the packed one.</li>
@@ -218,6 +235,18 @@
         then start the game from the Home Screen.</li>
       <li>Launch with <strong>full RAM</strong>: use Title Takeover (hold <strong>R</strong> while opening any game, then launch MGSV from the Homebrew menu) or a forwarder — applet mode does not have enough memory.</li>
     </ol>
+  </section>
+  <!-- 2026-12-25: players kept asking how the menu opens -->
+  <section id="open-menu">
+    <h2><span class="n">5</span><span data-i18n="menu_h">Open the menu in the game (graphics / debug)</span></h2>
+    <p data-i18n="menu_p">With the game running, press <strong>these six buttons at the same time</strong>, then let go:</p>
+    <p style="font-size:1.3rem;line-height:2.2"><code>A</code> + <code>B</code> + <code>X</code> + <code>Y</code> + <code>L</code> + <code>R</code></p>
+    <ol data-i18n="menu_ol">
+      <li><code>L</code> and <code>R</code> change the tab. The picture options are in <strong>Graphics</strong>.</li>
+      <li>Up and down choose a line. Left and right change it.</li>
+      <li><code>+</code> closes the menu and saves.</li>
+    </ol>
+    <p class="note" data-i18n="menu_tip">It did not open? Hold <code>L</code> and <code>R</code> first, then press the other four with your thumb flat over them.</p>
   </section>
   <section id="help">
     <h2 data-i18n="help_h">❓ Problems? / Common issues</h2>

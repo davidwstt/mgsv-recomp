@@ -8,7 +8,7 @@
 
 *A static recompilation of the Xbox 360 version, built from **your own** copy of the game.*
 
-[![Version](https://img.shields.io/badge/version-0.2-c8102e?style=for-the-badge)](#-whats-new-in-v02)
+[![Version](https://img.shields.io/badge/version-0.3-c8102e?style=for-the-badge)](#-whats-new-in-v03)
 [![Platform](https://img.shields.io/badge/Nintendo%20Switch-homebrew-e60012?style=for-the-badge&logo=nintendoswitch&logoColor=white)](#-install)
 [![Status](https://img.shields.io/badge/status-alpha-f0a500?style=for-the-badge)](#-known-issues)
 [![License](https://img.shields.io/badge/license-GPL--3.0-2b6cb0?style=for-the-badge)](LICENSE)
@@ -19,7 +19,7 @@
 
 **🇬🇧 English** · [🇧🇷 Português](#-português)
 
-[What's new](#-whats-new-in-v02) · [Performance](#-performance) · [Install](#-install) · [Update](#-already-have-v01-just-update) · [Troubleshooting](#-troubleshooting) · [Roadmap](#-roadmap) · [Credits](#-credits)
+[What's new](#-whats-new-in-v03) · [Performance](#-performance) · [Install](#-install) · [Update](#-already-have-an-older-version-just-update) · [Troubleshooting](#-troubleshooting) · [Roadmap](#-roadmap) · [Credits](#-credits)
 
 </div>
 
@@ -27,6 +27,17 @@
 
 > [!IMPORTANT]
 > **You need your own legal copy of the game** (the two Xbox 360 discs). No game discs, assets or data files are hosted here: the installer builds the package **in your browser**, from your files, and nothing from your game is uploaded anywhere.
+
+## 🆕 What's new in v0.3
+
+| | |
+|---|---|
+| 🎬 **Frame generation** *(optional)* | Fills the gaps so the screen stays close to 30 fps. Needs your own copy of Lossless Scaling (Steam); without it the game runs as usual |
+| ⭐ **“Recommended” preset** | The new default: the best mix of picture and speed we found on a real Switch |
+| 🪶 **Lighter game** | Fewer triangles on rocks, buildings and objects, and options for effects and textures |
+| 🌙 **Night vision** | A fix for the wrong colours |
+| 🛟 **Loading crash** | A fix for a crash seen in players' logs (it still needs your confirmation: please send logs if it happens) |
+| 🛠️ **Menu** | [How to open it](#%EF%B8%8F-open-the-menu-in-the-game-graphics--debug) is now on the page |
 
 ## 🩹 v0.2.1 (2026-12-20)
 
@@ -45,33 +56,45 @@
 
 ## 📊 Performance
 
-Measured on a real Nintendo Switch, handheld, v0.2:
+Measured on a real Nintendo Switch, handheld. The v0.3 row is one test in free play, with sys-clk and high clocks:
 
-| Resolution | Open world | Bases with enemies |
+| | Real frames | On screen, with frame generation |
 |:--|:--:|:--:|
-| **540p** *(default)* | 30 fps | 27–30 fps |
+| **v0.3, 720p** *(Recommended, default)* | 25–29 fps | 29–30 fps |
+
+| v0.2 | Open world | Bases with enemies |
+|:--|:--:|:--:|
+| **540p** | 30 fps | 27–30 fps |
 | **720p** *(Graphics menu)* | 28–30 fps | 25–28 fps |
 
 ## 🎮 Install
 
-**What you need:** a Switch that runs homebrew, an SD card with about 12 GB free, and your two MGSV Xbox 360 discs (**Region Free** copy) as `.iso` files.
+**What you need:** a Switch that runs homebrew, an SD card with about 14 GB free, and your two MGSV Xbox 360 discs (**Region Free** copy) as `.iso` files.
 
 1. Open the **[installer](https://davidwstt.github.io/mgsv-recomp/)** on a PC.
 2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game (DVD2) and its install data (DVD1) by itself. Ground Zeroes is a separate game, not a DLC: do not add it.
-3. Click **Create `mgsv-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
-4. **Extract the zip to the root of the SD card** (`sdmc:/`).
-5. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start MGSV from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
+3. *(Optional)* **Smoother picture:** pick `Lossless.dll` from your own copy of [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam, `lsfg-vk` beta).
+4. Click **Create `mgsv-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
+5. **Extract the zip to the root of the SD card** (`sdmc:/`).
+6. Launch with **full RAM**: hold **R** while opening any game (title takeover) and start MGSV from the Homebrew menu, or install a forwarder (Sphaira → *Install Forwarder*, **39‑bit** address space). Applet mode does not have enough memory.
 
-## 🔄 Already have v0.1? Just update
+## 🛠️ Open the menu in the game (graphics / debug)
+
+With the game running, press **A + B + X + Y + L + R at the same time**, then let go. `L` / `R` change the tab, the D‑pad chooses and changes an option, `+` closes the menu and saves.
+
+## 🔄 Already have an older version? Just update
 
 No discs needed. On the **[installer](https://davidwstt.github.io/mgsv-recomp/)**, use the box at the top, **“Already installed an older version? Just update”**:
 
-1. It downloads only the new files (program, shaders, settings — about 230 MB).
+1. It downloads only the new files (program, shaders, settings — about 220 MB).
 2. Extract the zip to the root of the SD card and **replace** the files.
 3. **Keep** your `switch/mgsv-nx/game_root` folder: the game files do not change.
 
 ## ⚠️ Known issues
 
+- Generated frames can look slightly bent or doubled in fast turns. Turn them off in Graphics → *Frame generation*.
+- Some vehicles can be invisible, such as the ones called in by helicopter ([issue 13](../../issues/13)).
+- On the TV (1080p output) it was not measured yet: if it is slow, choose 720p in Graphics.
 - The frame rate still drops a little in bases with a lot on screen.
 - Some rocks seen far away through the binoculars can look blotchy.
 - It is an alpha: expect other bugs, and please [report them](#-help-with-logs).
@@ -134,6 +157,7 @@ Built on the work of many people:
 - **Renut** — the renderer (reuse permitted by its author)
 - **renut_nx_ultimate_base** and **renut‑nx** — the Switch base
 - The ports whose fixes the base carries: **sa2‑nx**, **NetherSX2_nx**, **battd_nx**, **bejeweled3‑nx / zuma**
+- **lsfg‑deko3d**, **blacklight_reswitch** and **celosia‑nx** (PalindromicBreadLoaf, lemasterxar5) — frame generation on the Switch
 - The web installer: **renut_nx_ultimate_installer** (from the rr6‑nx, kameo‑nx and bejeweled3‑nx installers, ChanseyIsTheBest) and the nfsmw‑nx installer's download flow (StevensND)
 
 ## ⚖️ License & legal
@@ -153,6 +177,17 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 > [!IMPORTANT]
 > **Você precisa ter a sua própria cópia legal do jogo** (os dois discos de Xbox 360). Nenhum disco, arquivo ou dado do jogo fica aqui: o instalador monta o pacote **no seu navegador**, a partir dos seus arquivos, e nada do seu jogo é enviado para lugar nenhum.
 
+### 🆕 Novidades da v0.3
+
+| | |
+|---|---|
+| 🎬 **Gerador de quadros** *(opcional)* | Completa os buracos e a tela fica perto dos 30 fps. Precisa da sua própria cópia do Lossless Scaling (Steam); sem ele o jogo roda normalmente |
+| ⭐ **Predefinição “Recomendado”** | O novo padrão: a melhor mistura de imagem e velocidade que achamos num Switch de verdade |
+| 🪶 **Jogo mais leve** | Menos polígonos em pedras, casas e objetos, e opções de efeitos e texturas |
+| 🌙 **Visão noturna** | Conserto das cores erradas |
+| 🛟 **Queda no carregamento** | Conserto de uma queda vista nos logs dos jogadores (ainda falta a sua confirmação: se acontecer, mande os logs) |
+| 🛠️ **Menu** | O site agora ensina [como abrir](#%EF%B8%8F-abra-o-menu-dentro-do-jogo-gr%C3%A1ficos--debug) |
+
 ### 🩹 v0.2.1 (2026-12-20)
 
 - Corrige o travamento no carregamento depois de uma missão (obrigado a todos que mandaram logs).
@@ -170,33 +205,45 @@ Licensed under **GPL‑3.0** — see [LICENSE](LICENSE).
 
 ### 📊 Desempenho
 
-Medido num Nintendo Switch de verdade, no modo portátil, v0.2:
+Medido num Nintendo Switch de verdade, no modo portátil. A linha da v0.3 é de um teste em jogo livre, com sys-clk e clock alto:
 
-| Resolução | Mundo aberto | Bases com inimigos |
+| | Quadros reais | Na tela, com o gerador |
 |:--|:--:|:--:|
-| **540p** *(padrão)* | 30 fps | 27–30 fps |
+| **v0.3, 720p** *(Recomendado, padrão)* | 25–29 fps | 29–30 fps |
+
+| v0.2 | Mundo aberto | Bases com inimigos |
+|:--|:--:|:--:|
+| **540p** | 30 fps | 27–30 fps |
 | **720p** *(menu Gráficos)* | 28–30 fps | 25–28 fps |
 
 ### 🎮 Instalar
 
-**O que precisa:** um Switch que rode homebrew, um cartão SD com uns 12 GB livres e os seus dois discos do MGSV de Xbox 360 (cópia **Region Free**) em `.iso`.
+**O que precisa:** um Switch que rode homebrew, um cartão SD com uns 14 GB livres e os seus dois discos do MGSV de Xbox 360 (cópia **Region Free**) em `.iso`.
 
 1. Abra o **[instalador](https://davidwstt.github.io/mgsv-recomp/)** num PC.
 2. **Escolha o jogo:** selecione **os dois** `.iso` de uma vez (DVD1 + DVD2). O instalador acha o jogo e as DLCs sozinho.
-3. Clique em **Create `mgsv-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
-4. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
-5. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo e inicie o MGSV pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, espaço de endereço **39‑bit**). O modo applet não tem memória suficiente.
+3. *(Opcional)* **Imagem mais lisa:** escolha o `Lossless.dll` da sua própria cópia do [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam, beta `lsfg-vk`).
+4. Clique em **Create `mgsv-nx.zip`** e espere: ele baixa o programa e os shaders e junta com o seu jogo.
+5. **Extraia o zip na raiz do cartão SD** (`sdmc:/`).
+6. Abra com a **RAM cheia**: segure **R** ao abrir qualquer jogo e inicie o MGSV pelo menu Homebrew, ou instale um forwarder (Sphaira → *Install Forwarder*, espaço de endereço **39‑bit**). O modo applet não tem memória suficiente.
 
-### 🔄 Já tem a v0.1? Só atualize
+### 🛠️ Abra o menu dentro do jogo (gráficos / debug)
+
+Com o jogo aberto, aperte **A + B + X + Y + L + R ao mesmo tempo** e solte. `L` / `R` trocam de aba, o direcional escolhe e muda a opção, `+` fecha o menu e salva.
+
+### 🔄 Já tem uma versão antiga? Só atualize
 
 Não precisa dos discos. No **[instalador](https://davidwstt.github.io/mgsv-recomp/)**, use o quadro do topo, **“Already installed an older version? Just update”**:
 
-1. Ele baixa só os arquivos novos (programa, shaders e configuração — uns 230 MB).
+1. Ele baixa só os arquivos novos (programa, shaders e configuração — uns 220 MB).
 2. Extraia o zip na raiz do SD e **substitua** os arquivos.
 3. **Mantenha** a pasta `switch/mgsv-nx/game_root`: os arquivos do jogo não mudam.
 
 ### ⚠️ Problemas conhecidos
 
+- Os quadros gerados podem aparecer levemente tortos ou dobrados em giros rápidos. Dá para desligar em Gráficos → *Gerar quadros*.
+- Alguns veículos podem ficar invisíveis, como os que chegam de helicóptero ([issue 13](../../issues/13)).
+- Na TV (saída em 1080p) ainda não foi medido: se ficar lento, escolha 720p em Gráficos.
 - O fps ainda cai um pouco nas bases com muita coisa na tela.
 - Algumas rochas vistas de longe pelo binóculo podem aparecer com manchas.
 - É um alpha: pode haver outros erros — [mande os logs](#-ajude-com-logs).

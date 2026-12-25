@@ -137,6 +137,7 @@ self.onmessage = async ({ data }) => {
     const report = await buildPackage({
       game, manifest, files: gameFiles(data.entries), dlc: gameFiles(data.dlc || []), update: gameFiles(data.update || []),
       fetchRelease, tools, sink,
+      lsfg: data.lsfg || [],  // LSFG's shader cache, made on the page (lib/lsfg.js)
       compile: data.compile !== false,
       options: data.options || {},
       events: {

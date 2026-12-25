@@ -3,6 +3,7 @@
   "title": "Metal Gear Solid V: The Phantom Pain",
   "nro": "mgsv-nx.nro",
   "dlc": true,
+  "lsfg": true,
   "vfs_index": false,
   "needs": [
     "master/foxfs\\.dat"
@@ -16,7 +17,7 @@
     "(?:.*/)?dummy\\.txt"
   ],
   "texts": {
-    "intro": "Recompilador do Metal Gear Solid V (Xbox 360) para o Nintendo Switch. Alpha inicial: ~20-30 FPS, com bugs. Use a SUA propria copia do jogo."
+    "intro": "Recompilador do Metal Gear Solid V (Xbox 360) para o Nintendo Switch. Alpha: ainda tem bugs. Use a SUA propria copia do jogo."
   },
   "dlc_required": 4
 }
