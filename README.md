@@ -77,7 +77,7 @@ Measured on a real Nintendo Switch, handheld. The v0.3 row is one test in free p
 **What you need:** a Switch that runs homebrew, an SD card with about 14 GB free, and your two MGSV Xbox 360 discs (**Region Free** copy) as `.iso` files.
 
 1. Open the **[installer](https://davidwstt.github.io/mgsv-recomp/)** on a PC.
-2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game (DVD2) and its install data (DVD1) by itself. Ground Zeroes is a separate game, not a DLC: do not add it.
+2. **Choose your game:** pick **both** `.iso` files at once (DVD1 + DVD2). The installer finds the game (DVD2) and its install data (DVD1) by itself. Ground Zeroes is a separate game, not a DLC: it has [its own installer](https://davidwstt.github.io/mgsgz-recomp/).
 3. *(Optional)* **Smoother picture:** pick `Lossless.dll` from your own copy of [Lossless Scaling](https://store.steampowered.com/app/993090/Lossless_Scaling/) (Steam, `lsfg-vk` beta).
 4. Click **Create `mgsv-nx.zip`** and wait: it downloads the program and the shaders and packs them with your game.
 5. **Extract the zip to the root of the SD card** (`sdmc:/`).

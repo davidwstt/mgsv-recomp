@@ -31,7 +31,7 @@ const PT = {
   s2_fd: 'Escolher uma pasta de pacotes',
   s2_note: 'Sem estes pacotes o jogo pede o "disco 1". Não precisa se você escolheu as duas imagens de disco acima. ' +
     'Os 4 pacotes de instalação do DVD1 (<code>content/0000000000000000/4B4E085E/00000002/</code>).<br><strong>São os 4 pacotes do DVD1 do ' +
-    'próprio Phantom Pain, não uma DLC.</strong> Não coloque o Metal Gear Solid V: Ground Zeroes nem outro jogo aqui: ele tem instalador próprio.',
+    'próprio Phantom Pain, não uma DLC.</strong> Não coloque o Metal Gear Solid V: Ground Zeroes nem outro jogo aqui: ele tem <a href="https://davidwstt.github.io/mgsgz-recomp/">instalador próprio</a>.',
   lsfg_h: 'Imagem mais lisa (opcional)',
   lsfg_p: 'O jogo pode completar os buracos com quadros gerados, e a tela fica mais perto dos 30. Para isso você precisa da ' +
     '<strong>sua própria cópia do Lossless Scaling</strong> (um programa pago da Steam). Não tem? Pule este passo: o jogo ' +
